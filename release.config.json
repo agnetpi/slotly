@@ -1,0 +1,12 @@
+{
+  "versionCode": 13,
+  "versionName": "2.0.0",
+  "manifestUrl": "https://agnetpi.github.io/slotly/manifest.json",
+  "trustedHosts": [
+    "github.com",
+    "objects.githubusercontent.com",
+    "release-assets.githubusercontent.com"
+  ],
+  "checkEveryHours": 12,
+  "testServerPort": 8787
+}

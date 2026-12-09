@@ -1,0 +1,608 @@
+{
+ "note": "Генерируется из src/data/places.ts: npm run server:seed",
+ "lots": [
+  {
+   "id": "dp-under",
+   "name": "Подземный паркинг Dostyk Plaza",
+   "lat": 43.232555,
+   "lon": 76.957072,
+   "capacity": 450,
+   "kind": "underground",
+   "type": "mall",
+   "bookable": true,
+   "tariff": {
+    "perHour": 400,
+    "freeMin": 30
+   },
+   "hours": [
+    8,
+    24
+   ],
+   "ev": false
+  },
+  {
+   "id": "dp-surface",
+   "name": "Наземная парковка у главного входа",
+   "lat": 43.232405,
+   "lon": 76.957822,
+   "capacity": 120,
+   "kind": "surface",
+   "type": "mall",
+   "bookable": true,
+   "tariff": {
+    "perHour": 500,
+    "freeMin": 15
+   },
+   "hours": null,
+   "ev": false
+  },
+  {
+   "id": "dp-office",
+   "name": "Гостевая парковка БЦ, ул. Мендикулова",
+   "lat": 43.234988,
+   "lon": 76.954063,
+   "capacity": 70,
+   "kind": "surface",
+   "type": "office",
+   "bookable": true,
+   "tariff": {
+    "perHour": 300
+   },
+   "hours": null,
+   "ev": false
+  },
+  {
+   "id": "dp-street",
+   "name": "Платная зона, ул. Жолдасбекова",
+   "lat": 43.233955,
+   "lon": 76.95156,
+   "capacity": 40,
+   "kind": "street",
+   "type": "street",
+   "bookable": false,
+   "tariff": {
+    "perHour": 150,
+    "paidFrom": 8,
+    "paidTo": 20
+   },
+   "hours": null,
+   "ev": false
+  },
+  {
+   "id": "dp-res",
+   "name": "Гостевые места ЖК, пр. Достык",
+   "lat": 43.239544,
+   "lon": 76.958081,
+   "capacity": 60,
+   "kind": "surface",
+   "type": "residential",
+   "bookable": true,
+   "tariff": {
+    "perHour": 250
+   },
+   "hours": null,
+   "ev": false
+  },
+  {
+   "id": "es-under",
+   "name": "Подземный паркинг Esentai Mall",
+   "lat": 43.2186,
+   "lon": 76.927494,
+   "capacity": 600,
+   "kind": "underground",
+   "type": "mall",
+   "bookable": true,
+   "tariff": {
+    "perHour": 500
+   },
+   "hours": null,
+   "ev": true
+  },
+  {
+   "id": "es-p2",
+   "name": "Парковка P2 (северная)",
+   "lat": 43.219763,
+   "lon": 76.92654,
+   "capacity": 150,
+   "kind": "surface",
+   "type": "mall",
+   "bookable": true,
+   "tariff": {
+    "perHour": 300
+   },
+   "hours": null,
+   "ev": false
+  },
+  {
+   "id": "es-tower",
+   "name": "Паркинг офисной башни",
+   "lat": 43.21872,
+   "lon": 76.930717,
+   "capacity": 200,
+   "kind": "multilevel",
+   "type": "office",
+   "bookable": true,
+   "tariff": {
+    "perHour": 400
+   },
+   "hours": null,
+   "ev": false
+  },
+  {
+   "id": "es-street",
+   "name": "Платная зона, пр. Аль-Фараби",
+   "lat": 43.220819,
+   "lon": 76.933181,
+   "capacity": 30,
+   "kind": "street",
+   "type": "street",
+   "bookable": false,
+   "tariff": {
+    "perHour": 150,
+    "paidFrom": 8,
+    "paidTo": 20
+   },
+   "hours": null,
+   "ev": false
+  },
+  {
+   "id": "mega-under",
+   "name": "Подземный паркинг MEGA",
+   "lat": 43.203391,
+   "lon": 76.89042,
+   "capacity": 900,
+   "kind": "underground",
+   "type": "mall",
+   "bookable": true,
+   "tariff": {
+    "perHour": 0
+   },
+   "hours": null,
+   "ev": false
+  },
+  {
+   "id": "mega-main",
+   "name": "Наземная парковка MEGA (главная)",
+   "lat": 43.200079,
+   "lon": 76.893587,
+   "capacity": 2000,
+   "kind": "surface",
+   "type": "mall",
+   "bookable": true,
+   "tariff": {
+    "perHour": 0
+   },
+   "hours": null,
+   "ev": false
+  },
+  {
+   "id": "mega-north",
+   "name": "Парковка у кинотеатра (север)",
+   "lat": 43.204127,
+   "lon": 76.890859,
+   "capacity": 300,
+   "kind": "surface",
+   "type": "mall",
+   "bookable": true,
+   "tariff": {
+    "perHour": 0
+   },
+   "hours": null,
+   "ev": false
+  },
+  {
+   "id": "gb-main",
+   "name": "Парковка рынка, ул. Жибек Жолы",
+   "lat": 43.263357,
+   "lon": 76.955753,
+   "capacity": 180,
+   "kind": "surface",
+   "type": "market",
+   "bookable": true,
+   "tariff": {
+    "perHour": 300
+   },
+   "hours": [
+    7,
+    19
+   ],
+   "ev": false
+  },
+  {
+   "id": "gb-multi",
+   "name": "Многоуровневый паркинг, ул. Пушкина",
+   "lat": 43.265429,
+   "lon": 76.955653,
+   "capacity": 250,
+   "kind": "multilevel",
+   "type": "mall",
+   "bookable": true,
+   "tariff": {
+    "perHour": 300
+   },
+   "hours": null,
+   "ev": false
+  },
+  {
+   "id": "gb-street",
+   "name": "Платная зона, ул. Зенкова",
+   "lat": 43.260737,
+   "lon": 76.956386,
+   "capacity": 50,
+   "kind": "street",
+   "type": "street",
+   "bookable": false,
+   "tariff": {
+    "perHour": 150,
+    "paidFrom": 8,
+    "paidTo": 20
+   },
+   "hours": null,
+   "ev": false
+  },
+  {
+   "id": "gb-park",
+   "name": "Парковка у парка 28 панфиловцев",
+   "lat": 43.259603,
+   "lon": 76.961306,
+   "capacity": 90,
+   "kind": "surface",
+   "type": "park",
+   "bookable": true,
+   "tariff": {
+    "perHour": 200
+   },
+   "hours": null,
+   "ev": false
+  },
+  {
+   "id": "op-front",
+   "name": "Парковка у театра, ул. Кабанбай батыра",
+   "lat": 43.24762,
+   "lon": 76.946828,
+   "capacity": 60,
+   "kind": "surface",
+   "type": "theatre",
+   "bookable": true,
+   "tariff": {
+    "perHour": 300
+   },
+   "hours": null,
+   "ev": false
+  },
+  {
+   "id": "op-street",
+   "name": "Платная зона, ул. Панфилова",
+   "lat": 43.250977,
+   "lon": 76.945391,
+   "capacity": 45,
+   "kind": "street",
+   "type": "street",
+   "bookable": false,
+   "tariff": {
+    "perHour": 150,
+    "paidFrom": 8,
+    "paidTo": 20
+   },
+   "hours": null,
+   "ev": false
+  },
+  {
+   "id": "op-multi",
+   "name": "Паркинг ТЦ, ул. Желтоксан",
+   "lat": 43.250578,
+   "lon": 76.941194,
+   "capacity": 220,
+   "kind": "multilevel",
+   "type": "mall",
+   "bookable": true,
+   "tariff": {
+    "perHour": 350
+   },
+   "hours": null,
+   "ev": false
+  },
+  {
+   "id": "ar-tsum",
+   "name": "Паркинг ЦУМ",
+   "lat": 43.261664,
+   "lon": 76.939717,
+   "capacity": 300,
+   "kind": "multilevel",
+   "type": "mall",
+   "bookable": true,
+   "tariff": {
+    "perHour": 400
+   },
+   "hours": null,
+   "ev": false
+  },
+  {
+   "id": "ar-street",
+   "name": "Платная зона, пр. Абылай хана",
+   "lat": 43.259909,
+   "lon": 76.940826,
+   "capacity": 60,
+   "kind": "street",
+   "type": "street",
+   "bookable": false,
+   "tariff": {
+    "perHour": 200,
+    "paidFrom": 8,
+    "paidTo": 20
+   },
+   "hours": null,
+   "ev": false
+  },
+  {
+   "id": "ar-hotel",
+   "name": "Парковка гостиницы, ул. Жибек Жолы",
+   "lat": 43.263026,
+   "lon": 76.946315,
+   "capacity": 40,
+   "kind": "surface",
+   "type": "office",
+   "bookable": true,
+   "tariff": {
+    "perHour": 300
+   },
+   "hours": null,
+   "ev": false
+  },
+  {
+   "id": "rs-under",
+   "name": "Подземный паркинг у площади",
+   "lat": 43.238885,
+   "lon": 76.945474,
+   "capacity": 250,
+   "kind": "underground",
+   "type": "office",
+   "bookable": true,
+   "tariff": {
+    "perHour": 300
+   },
+   "hours": null,
+   "ev": false
+  },
+  {
+   "id": "rs-street",
+   "name": "Платная зона, ул. Сатпаева",
+   "lat": 43.238604,
+   "lon": 76.948222,
+   "capacity": 50,
+   "kind": "street",
+   "type": "street",
+   "bookable": false,
+   "tariff": {
+    "perHour": 150,
+    "paidFrom": 8,
+    "paidTo": 20
+   },
+   "hours": null,
+   "ev": false
+  },
+  {
+   "id": "rs-res",
+   "name": "Парковка во дворе, ул. Желтоксан",
+   "lat": 43.240601,
+   "lon": 76.939919,
+   "capacity": 70,
+   "kind": "surface",
+   "type": "residential",
+   "bookable": true,
+   "tariff": {
+    "perHour": 200
+   },
+   "hours": null,
+   "ev": false
+  },
+  {
+   "id": "st-main",
+   "name": "Парковка Центрального стадиона",
+   "lat": 43.237669,
+   "lon": 76.92311,
+   "capacity": 400,
+   "kind": "surface",
+   "type": "stadium",
+   "bookable": true,
+   "tariff": {
+    "perHour": 200
+   },
+   "hours": null,
+   "ev": false
+  },
+  {
+   "id": "st-street",
+   "name": "Платная зона, ул. Байтурсынова",
+   "lat": 43.238869,
+   "lon": 76.927715,
+   "capacity": 40,
+   "kind": "street",
+   "type": "street",
+   "bookable": false,
+   "tariff": {
+    "perHour": 150,
+    "paidFrom": 8,
+    "paidTo": 20
+   },
+   "hours": null,
+   "ev": false
+  },
+  {
+   "id": "st-office",
+   "name": "Паркинг БЦ, пр. Абая",
+   "lat": 43.241461,
+   "lon": 76.920147,
+   "capacity": 150,
+   "kind": "multilevel",
+   "type": "office",
+   "bookable": true,
+   "tariff": {
+    "perHour": 350
+   },
+   "hours": null,
+   "ev": false
+  },
+  {
+   "id": "a2-short",
+   "name": "Короткая стоянка у вокзала",
+   "lat": 43.271637,
+   "lon": 76.938524,
+   "capacity": 80,
+   "kind": "surface",
+   "type": "station",
+   "bookable": true,
+   "tariff": {
+    "perHour": 600,
+    "freeMin": 15
+   },
+   "hours": null,
+   "ev": false
+  },
+  {
+   "id": "a2-long",
+   "name": "Долговременная парковка вокзала",
+   "lat": 43.270949,
+   "lon": 76.936424,
+   "capacity": 300,
+   "kind": "surface",
+   "type": "station",
+   "bookable": true,
+   "tariff": {
+    "perHour": 250,
+    "dailyMax": 2500
+   },
+   "hours": null,
+   "ev": false
+  },
+  {
+   "id": "a2-street",
+   "name": "Платная зона, пр. Абылай хана (север)",
+   "lat": 43.269887,
+   "lon": 76.939606,
+   "capacity": 40,
+   "kind": "street",
+   "type": "street",
+   "bookable": false,
+   "tariff": {
+    "perHour": 150,
+    "paidFrom": 8,
+    "paidTo": 20
+   },
+   "hours": null,
+   "ev": false
+  },
+  {
+   "id": "md-main",
+   "name": "Парковка у катка Медеу",
+   "lat": 43.158912,
+   "lon": 77.057622,
+   "capacity": 350,
+   "kind": "surface",
+   "type": "park",
+   "bookable": true,
+   "tariff": {
+    "perHour": 500
+   },
+   "hours": null,
+   "ev": false
+  },
+  {
+   "id": "md-hotel",
+   "name": "Парковка гостиницы у Медеу",
+   "lat": 43.158925,
+   "lon": 77.058227,
+   "capacity": 60,
+   "kind": "surface",
+   "type": "park",
+   "bookable": true,
+   "tariff": {
+    "perHour": 700
+   },
+   "hours": null,
+   "ev": false
+  },
+  {
+   "id": "md-lower",
+   "name": "Нижняя парковка (трансфер к катку)",
+   "lat": 43.150628,
+   "lon": 77.059324,
+   "capacity": 500,
+   "kind": "surface",
+   "type": "park",
+   "bookable": true,
+   "tariff": {
+    "perHour": 200
+   },
+   "hours": null,
+   "ev": false
+  },
+  {
+   "id": "kb-yard",
+   "name": "Гостевая парковка КБТУ",
+   "lat": 43.255726,
+   "lon": 76.944038,
+   "capacity": 80,
+   "kind": "surface",
+   "type": "university",
+   "bookable": true,
+   "tariff": {
+    "perHour": 300
+   },
+   "hours": [
+    7,
+    22
+   ],
+   "ev": false
+  },
+  {
+   "id": "kb-street",
+   "name": "Платная зона, ул. Толе би",
+   "lat": 43.254518,
+   "lon": 76.940354,
+   "capacity": 60,
+   "kind": "street",
+   "type": "street",
+   "bookable": false,
+   "tariff": {
+    "perHour": 150,
+    "paidFrom": 8,
+    "paidTo": 20
+   },
+   "hours": null,
+   "ev": false
+  },
+  {
+   "id": "gp-main",
+   "name": "Парковка у главного входа в парк",
+   "lat": 43.260278,
+   "lon": 76.965289,
+   "capacity": 250,
+   "kind": "surface",
+   "type": "park",
+   "bookable": true,
+   "tariff": {
+    "perHour": 300
+   },
+   "hours": null,
+   "ev": false
+  },
+  {
+   "id": "gp-street",
+   "name": "Платная зона, ул. Гоголя (восток)",
+   "lat": 43.260783,
+   "lon": 76.964814,
+   "capacity": 50,
+   "kind": "street",
+   "type": "street",
+   "bookable": false,
+   "tariff": {
+    "perHour": 150,
+    "paidFrom": 8,
+    "paidTo": 20
+   },
+   "hours": null,
+   "ev": false
+  }
+ ]
+}

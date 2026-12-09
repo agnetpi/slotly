@@ -1,0 +1,10 @@
+{
+  "appId": "kz.parkly.demo",
+  "appName": "SLOTLY",
+  "webDir": "dist",
+  "backgroundColor": "#F8F2EF",
+  "android": {
+    "appendUserAgent": "SlotlyApp/2.0",
+    "backgroundColor": "#F8F2EF"
+  }
+}

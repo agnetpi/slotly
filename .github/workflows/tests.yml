@@ -1,0 +1,22 @@
+# Автотесты SLOTLY на каждый пуш и пулл-реквест: типы TypeScript и vitest.
+name: Тесты
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm install --no-audit --no-fund
+      - run: npx tsc -p tsconfig.json --noEmit
+      - run: npm test
+      - run: npm run test:server   # сервер SLOTLY: двойная бронь, доступ, конфликты (Node ≥ 22.18)

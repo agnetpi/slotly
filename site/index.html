@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SLOTLY — Smart Parking Almaty</title>
+<meta name="claude:search" content="Сайт мобильного приложения SLOTLY для парковки в Алматы: бронь конкретного парковочного места, защита от двойной брони, прогноз свободных мест. Посетитель открывает веб-версию, скачивает APK для Android или сканирует QR-код. Светлый сайт-витрина в кобальтовых и кремовых тонах с макетом телефона и скриншотами.">
+<meta name="description" content="SLOTLY — Smart Parking Almaty. Твоё место. Твоё время. Бронь конкретного парковочного места, защита от двойной брони, прогноз свободных мест к приезду.">
+<meta name="theme-color" content="#F8F2EF">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<meta property="og:title" content="SLOTLY — Smart Parking Almaty">
+<meta property="og:description" content="Твоё место. Твоё время. Бронь конкретного парковочного места в Алматы.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&family=Poppins:wght@400;500;600&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: дружелюбно и уверенно, как само приложение — коротко, по делу, без рекламных обещаний.
+   IDEA: парковочное место — пунктирная разметка слота обрамляет телефон, шаги идут по «проезду».
+   PICTURE: телефон с настоящей схемой мест, внутри размеченного слота, рядом номер брони и QR.
+   COLOUR and TYPE: молочный фон, кремовые карточки, кобальт для действий, тёплый коричневый для деталей; Fredoka/Nunito + Poppins/Onest.
+   LAYOUT: шапка, первый экран с телефоном, шаги, возможности, защита брони, скриншоты, скачать с QR, что в демо, подвал. */
+:root{color-scheme:light dark;--bg:light-dark(#F8F2EF,#17151A);--card:light-dark(#F0E3DD,#24212A);--card2:light-dark(#FFFCFA,#2C2832);--ink:light-dark(#343236,#F1EBE7);--ink2:light-dark(#5A5054,#C9BFBA);--mute:light-dark(#6F625D,#A99E99);--cobalt:light-dark(#3023B8,#8C82FF);--on:light-dark(#fff,#16131F);--soft:light-dark(#E6E2F7,#2E2A52);--brown:light-dark(#76594F,#C9A99C);--line:light-dark(#E3D2CA,#3A3540);--ok:light-dark(#1F7A53,#6FD3A5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,Onest,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+p{margin:0}a{color:inherit}.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font:600 16px Poppins,Onest,sans-serif;text-decoration:none;transition:transform .12s ease}
+.btn:active{transform:scale(.97)}.btn--main{background:var(--cobalt);color:var(--on);box-shadow:0 10px 24px color-mix(in srgb,var(--cobalt) 28%,transparent)}.btn--line{box-shadow:inset 0 0 0 2px var(--line);background:var(--card2)}
+a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px}
+.num{font-family:Onest,Poppins,sans-serif;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);max-width:1280px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 21px/1 Fredoka,Nunito,sans-serif;letter-spacing:.04em;color:var(--cobalt)}
+.nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-left:auto;font-size:15px}.nav a{text-decoration:none;color:var(--ink2);padding:8px 2px}.nav a:hover{color:var(--cobalt)}
+@media(max-width:720px){.nav a:not(.nav__dl){display:none}}
+.nav__dl{background:var(--cobalt);color:var(--on)!important;border-radius:999px;padding:8px 16px!important;font-weight:600}
+</style>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top"><img src="img/logo.svg" width="34" height="34" alt="">SLOTLY</a>
+  <nav class="nav" aria-label="Разделы">
+    <a href="#how">Как работает</a><a href="#features">Возможности</a><a href="#safe">Защита брони</a><a href="#shots">Экраны</a>
+    <a href="https://github.com/agnetpi/slotly">GitHub</a><a class="nav__dl" href="#download">Скачать</a>
+  </nav>
+</div></header>
+
+<style>
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(40px,6.2vw,68px);font-weight:700;letter-spacing:-.01em}
+.hero__kicker{display:inline-flex;gap:8px;align-items:center;font-weight:600;color:var(--brown);margin-bottom:18px;font-size:15px}
+.hero__kicker i{width:8px;height:8px;border-radius:50%;background:var(--cobalt)}
+.hero__lead{font-size:18px;color:var(--ink2);max-width:34em;margin:20px 0 28px}
+.hero__cta{display:flex;flex-wrap:wrap;gap:12px}.hero__note{margin-top:16px;font-size:14px;color:var(--mute)}
+.stage{position:relative;justify-self:center;width:min(100%,430px);aspect-ratio:430/560}
+.bay{position:absolute;inset:6% 2% 0;border-radius:36px;background:var(--card)}
+.bay::before,.bay::after{content:"";position:absolute;top:7%;bottom:7%;width:6px;border-radius:3px;background:repeating-linear-gradient(180deg,var(--cobalt) 0 22px,transparent 22px 38px)}
+.bay::before{left:8%}.bay::after{right:8%}
+.phone{position:absolute;left:50%;top:0;transform:translateX(-50%);width:58%;aspect-ratio:9/19.4;border-radius:34px;background:#1d1b20;padding:9px;box-shadow:0 30px 60px -20px rgba(118,89,79,.55)}
+.phone img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:26px}
+.tag{position:absolute;background:var(--card2);border-radius:20px;padding:12px 16px;box-shadow:0 14px 30px -12px rgba(118,89,79,.45);font-size:13px;color:var(--ink2)}
+.tag b{display:block;font:600 20px/1.2 Fredoka,Nunito,sans-serif;color:var(--cobalt)}
+.tag--ref{left:-2%;top:22%}.tag--qr{right:-3%;bottom:6%;display:grid;justify-items:center;gap:6px;padding:10px}
+.tag--qr img{width:104px;height:104px;border-radius:10px}
+@media (prefers-reduced-motion:no-preference){.tag--ref{animation:float 5s ease-in-out infinite}@keyframes float{50%{transform:translateY(-8px)}}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stage{width:min(100%,380px)}}
+</style>
+<section class="band hero" id="top"><div class="wrap">
+  <div>
+    <p class="hero__kicker"><i></i>Smart Parking Almaty · версия 2.0</p>
+    <h1>Твоё место. Твоё время.</h1>
+    <p class="hero__lead">SLOTLY бронирует не «какое-нибудь место на парковке», а конкретный слот — на нужные дату и время. Прогноз покажет, сколько мест будет к приезду, а если ваше место всё-таки займут, приложение поможет: альтернатива, оператор или возврат.</p>
+    <div class="hero__cta">
+      <a class="btn btn--main" href="app/">Открыть веб-версию</a>
+      <a class="btn btn--line" href="https://github.com/agnetpi/slotly/releases/latest/download/SLOTLY.apk">Скачать APK для Android</a>
+    </div>
+    <p class="hero__note">Android 5.1 и новее · бесплатно · открытый код (MIT)</p>
+  </div>
+  <div class="stage" aria-label="Приложение SLOTLY: схема мест парковки">
+    <div class="bay"></div>
+    <div class="phone"><img src="img/shot-schema.webp" alt="Экран «Бронирование места»: схема зоны с номерами мест и их состоянием"></div>
+    <div class="tag tag--ref">Номер брони<b class="num">SL-ABQS-21</b>место B-21 · 18:45</div>
+    <div class="tag tag--qr"><img src="img/qr-site.png" alt="QR-код сайта SLOTLY">наведите камеру</div>
+  </div>
+</div></section>
+
+<style>
+.sec-h{display:grid;gap:12px;max-width:44em;margin-bottom:clamp(28px,4vw,44px)}.sec-h h2{font-size:clamp(32px,4.4vw,48px)}.sec-h p{color:var(--ink2);font-size:17px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;position:relative}
+.steps::before{content:"";position:absolute;left:4%;right:4%;top:34px;height:4px;background:repeating-linear-gradient(90deg,var(--brown) 0 18px,transparent 18px 32px);opacity:.45}
+.steps li{position:relative;display:grid;gap:8px;align-content:start}
+.steps .n{display:grid;place-items:center;width:68px;height:68px;border-radius:22px;background:var(--cobalt);color:var(--on);font:600 26px Fredoka,Nunito,sans-serif}
+.steps b{font-size:17px}.steps span{color:var(--ink2);font-size:15px}
+@media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr)}.steps::before{left:32px;right:auto;top:20px;bottom:20px;width:4px;height:auto;background:repeating-linear-gradient(180deg,var(--brown) 0 18px,transparent 18px 32px)}.steps li{grid-template-columns:68px minmax(0,1fr);column-gap:16px}.steps .n{grid-row:span 2}}
+</style>
+<section class="band" id="how"><div class="wrap">
+  <div class="sec-h"><h2>Пять шагов до своего места</h2><p>Сначала вы выбираете конкретное место, потом время. Цену и правила отмены приложение показывает до оплаты.</p></div>
+  <ol class="steps">
+    <li><span class="n">1</span><b>Карта</b><span>Ищете, куда едете: ТРЦ, театр, вокзал, адрес — или пишете помощнику Пину.</span></li>
+    <li><span class="n">2</span><b>Парковка</b><span>Сравниваете варианты: ходьба, цена, прогноз мест к вашему приезду.</span></li>
+    <li><span class="n">3</span><b>Схема мест</b><span>Зоны, проезд, въезд. Свободно, забронировано, занято — видно у каждого места.</span></li>
+    <li><span class="n">4</span><b>Время и цена</b><span>Дата, время прибытия, продолжительность и итоговая сумма до оплаты.</span></li>
+    <li><span class="n">5</span><b>Номер брони</b><span>Место за вами. Бронь — в «Моих бронях», за 15 минут до конца придёт напоминание.</span></li>
+  </ol>
+</div></section>
+
+<style>
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.feat{background:var(--card);border-radius:28px;padding:26px;display:grid;gap:10px;align-content:start}
+.feat svg{width:48px;height:48px;padding:11px;border-radius:16px;background:var(--card2);color:var(--cobalt)}
+.feat h3{font-size:22px}.feat p{color:var(--ink2);font-size:15.5px}
+.feat--wide{grid-column:span 2;background:var(--cobalt);color:var(--on)}.feat--wide p{color:color-mix(in srgb,var(--on) 82%,transparent)}.feat--wide svg{background:color-mix(in srgb,var(--on) 16%,transparent);color:var(--on)}
+@media(max-width:900px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.feats{grid-template-columns:minmax(0,1fr)}.feat--wide{grid-column:auto}}
+</style>
+<section class="band" id="features" style="padding-top:0"><div class="wrap">
+  <div class="sec-h"><h2>Что умеет SLOTLY</h2><p>Всё, что было в Parkly, осталось: карта, прогноз, маршруты, «Где моя машина», камера и Пин. К этому добавилась бронь конкретного места.</p></div>
+  <div class="feats">
+    <article class="feat feat--wide"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 4h7v7H4Zm9 0h7v7h-7ZM4 13h7v7H4Zm9 0h7v7h-7Z" opacity=".35"/><path d="M13 13h7v7h-7Z"/></svg><h3>Бронь конкретного места</h3><p>У каждого места свой номер, например «B-21». Выбираете его на схеме или нажимаете «Выбрать за меня», потом указываете дату, время прибытия и продолжительность. До оплаты видны цена и правила отмены.</p></article>
+    <article class="feat"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5Zm-1.2 13.6-3.4-3.4 1.4-1.4 2 2 4.6-4.6 1.4 1.4Z"/></svg><h3>Без двойной брони</h3><p>Одно место не могут забронировать два человека на пересекающееся время. За этим следит сама база данных на сервере.</p></article>
+    <article class="feat"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm1 4v5.4l3.6 2.1-1 1.7L11 13.5V7Z"/></svg><h3>Прогноз к приезду</h3><p>Модель машинного обучения прямо в телефоне считает, сколько мест будет свободно, когда вы доедете, а не сколько их сейчас.</p></article>
+    <article class="feat"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 11 6.5 6.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11a2 2 0 0 1 1 1.7V18h-2v1.5a1 1 0 0 1-2 0V18H8v1.5a1 1 0 0 1-2 0V18H4v-5.3A2 2 0 0 1 5 11Zm2.1 0h9.8l-1.2-3.8H8.3Z"/></svg><h3>«Место занято»</h3><p>Если место заняла чужая машина, нажмите кнопку. Приложение предложит свободные места рядом, поможет обратиться к оператору или запросить возврат.</p></article>
+    <article class="feat"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3v1h16v-1l-2-3V9a6 6 0 0 0-6-6Zm-2 16a2 2 0 0 0 4 0Z"/></svg><h3>Уведомления</h3><p>Присылают, когда бронь подтверждена, когда до конца стоянки 15 минут, когда случился конфликт, отменена бронь или нашлось другое место.</p></article>
+    <article class="feat"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 4h16v12H8l-4 4Z"/></svg><h3>Пин — помощник</h3><p>Можно написать или сказать: «еду в Dostyk Plaza на 2 часа». Пин ответит, где лучше встать и сколько там будет мест, без интернета.</p></article>
+    <article class="feat"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg><h3>Маршрут и «Где моя машина»</h3><p>Маршрут учитывает пробки и ведёт ко въезду на парковку. После поездки приложение запомнит, где вы оставили машину.</p></article>
+    <article class="feat"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6Z"/></svg><h3>EV и два языка</h3><p>Есть фильтр парковок с зарядкой, а места с зарядкой отмечены на схеме. Интерфейс на русском и казахском.</p></article>
+  </div>
+</div></section>
+
+<style>
+.safe{background:var(--card)}.safe .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.race{background:var(--card2);border-radius:28px;padding:22px;display:grid;gap:12px}
+.req{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border-radius:18px;background:var(--bg)}
+.req i{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;font:600 16px Fredoka,Nunito,sans-serif;font-style:normal;background:var(--soft);color:var(--cobalt)}
+.req small{display:block;color:var(--mute);font-size:13px}.req em{font-style:normal;font-weight:600;font-size:14px;white-space:nowrap;padding:4px 12px;border-radius:999px}
+.ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}.no{background:color-mix(in srgb,#D9443F 14%,transparent);color:light-dark(#B3362F,#FF9A93)}
+.facts{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px}.facts li{display:flex;gap:10px;color:var(--ink2)}.facts li::before{content:"";flex:none;width:10px;height:10px;margin-top:8px;border-radius:3px;background:var(--cobalt)}
+@media(max-width:860px){.safe .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band safe" id="safe"><div class="wrap">
+  <div>
+    <div class="sec-h" style="margin-bottom:0"><h2>Одно место — одна бронь</h2><p>Если два водителя одновременно бронируют одно место на одно и то же время, подтверждение получит только один. Второму приложение сразу предложит другое место, и деньги с него не спишутся.</p></div>
+    <ul class="facts">
+      <li>Проверка и запись брони идут в одной транзакции, а в самой базе стоит ограничение на пересечение интервалов.</li>
+      <li>Брони на одно место встык, например 10:00–12:00 и 12:00–13:00, разрешены.</li>
+      <li>Проверено тестами: 20 одновременных запросов на одно место дают одну бронь, а при трёх серверах на одной базе — тоже одну.</li>
+    </ul>
+  </div>
+  <div class="race" aria-label="Пример: два одновременных запроса на одно место">
+    <div class="req"><i>A</i><span><b>Место B-21</b><small>сегодня 18:45–20:45</small></span><em class="ok">Подтверждено</em></div>
+    <div class="req"><i>Б</i><span><b>Место B-21</b><small>сегодня 19:00–20:00</small></span><em class="no">Уже занято</em></div>
+    <div class="req"><i>Б</i><span><b>Место C-19</b><small>предложено взамен</small></span><em class="ok">Подтверждено</em></div>
+  </div>
+</div></section>
+
+<style>
+.shots{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 18px;scrollbar-width:thin}
+.shots figure{flex:none;width:clamp(220px,26vw,270px);margin:0;scroll-snap-align:start;display:grid;gap:10px}
+.shots img{width:100%;aspect-ratio:390/844;object-fit:cover;object-position:top;border-radius:28px;background:var(--card);box-shadow:0 18px 36px -20px rgba(118,89,79,.6)}
+.shots figcaption{font-size:14px;color:var(--ink2);padding-inline:6px}
+.shots__nav{display:flex;gap:8px;justify-content:flex-end;margin-top:-4px}
+.shots__nav button{width:48px;height:48px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+</style>
+<section class="band" id="shots"><div class="wrap">
+  <div class="sec-h"><h2>Как это выглядит</h2><p>Экраны версии 2.0: бронирование, подтверждение, «Мои брони», конфликт и профиль.</p></div>
+  <div class="shots" id="shotList" tabindex="0" aria-label="Скриншоты приложения">
+    <figure><img src="img/shot-schema.webp" alt="Схема мест" loading="lazy"><figcaption>Схема мест: выбор конкретного места</figcaption></figure>
+    <figure><img src="img/shot-confirm.webp" alt="Подтверждение и оплата" loading="lazy"><figcaption>Итог, способ оплаты и правила отмены</figcaption></figure>
+    <figure><img src="img/shot-done.webp" alt="Бронь подтверждена" loading="lazy"><figcaption>Номер брони и код на въезде</figcaption></figure>
+    <figure><img src="img/shot-bookings.webp" alt="Мои брони" loading="lazy"><figcaption>«Мои брони»: адрес, место, статус</figcaption></figure>
+    <figure><img src="img/shot-conflict.webp" alt="Конфликт брони" loading="lazy"><figcaption>«Место занято»: альтернативы рядом</figcaption></figure>
+    <figure><img src="img/shot-profile.webp" alt="Профиль" loading="lazy"><figcaption>Профиль: язык, уведомления, источники</figcaption></figure>
+  </div>
+  <div class="shots__nav"><button type="button" id="prev" aria-label="Назад">‹</button><button type="button" id="next" aria-label="Дальше">›</button></div>
+</div></section>
+
+<style>
+.dl{background:var(--cobalt);color:var(--on)}.dl .sec-h p{color:color-mix(in srgb,var(--on) 82%,transparent)}
+.qrs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.qr{background:var(--card2);color:var(--ink);border-radius:28px;padding:22px;display:grid;gap:12px;justify-items:center;text-align:center;text-decoration:none}
+.qr img{width:min(100%,220px);aspect-ratio:1;border-radius:16px}.qr b{font:600 20px Fredoka,Nunito,sans-serif}.qr span{font-size:14px;color:var(--ink2)}
+.install{margin-top:28px;display:grid;gap:6px;font-size:15px;color:color-mix(in srgb,var(--on) 86%,transparent);max-width:60em}
+@media(max-width:860px){.qrs{grid-template-columns:minmax(0,1fr)}.qr{grid-template-columns:120px minmax(0,1fr);justify-items:start;text-align:left;align-items:center}.qr img{grid-row:span 2;width:120px}}
+</style>
+<section class="band dl" id="download"><div class="wrap">
+  <div class="sec-h"><h2>Скачать SLOTLY</h2><p>Наведите камеру телефона на QR-код или нажмите на карточку.</p></div>
+  <div class="qrs">
+    <a class="qr" href="https://github.com/agnetpi/slotly/releases/latest/download/SLOTLY.apk"><img src="img/qr-apk.png" alt="QR-код: скачать APK"><b>APK для Android</b><span>Последняя версия из GitHub Releases</span></a>
+    <a class="qr" href="app/"><img src="img/qr-app.png" alt="QR-код: веб-версия"><b>Веб-версия</b><span>Работает в браузере, можно установить на главный экран</span></a>
+    <a class="qr" href="./"><img src="img/qr-site.png" alt="QR-код: этот сайт"><b>Этот сайт</b><span>Ссылка, чтобы поделиться SLOTLY</span></a>
+  </div>
+  <div class="install">
+    <p><b>Как установить APK:</b> откройте скачанный файл. Если Android спросит, разрешите установку из этого источника (браузера или «Файлов»).</p>
+    <p>Уже стоит Parkly? SLOTLY обновит его поверх, брони и избранное сохранятся. Для этого APK должен быть подписан тем же ключом, что и Parkly.</p>
+  </div>
+</div></section>
+
+<style>
+.demo .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,64px)}
+.demo table{width:100%;border-collapse:collapse;font-size:15px}.demo th,.demo td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}.demo thead th{color:var(--mute);font-size:13px;font-weight:600}
+@media(max-width:860px){.demo .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<section class="band demo" id="demo"><div class="wrap">
+  <div class="sec-h"><h2>Что пока работает в демо-режиме</h2><p>Если для функции нужно оборудование или договор, она работает в демо-режиме, и приложение это прямо подписывает.</p></div>
+  <table class="stack">
+    <thead><tr><th>Что</th><th>Сейчас</th><th>Для запуска</th></tr></thead>
+    <tbody>
+      <tr><td>Состояние мест</td><td>Симуляция с подписью «демо»</td><td>Датчики мест или камеры</td></tr>
+      <tr><td>Оплата и возврат</td><td>Kaspi в демо, деньги не списываются</td><td>Договор с платёжной системой</td></tr>
+      <tr><td>Оператор парковки</td><td>Заявка фиксируется в приложении</td><td>Договоры с парковками</td></tr>
+      <tr><td>Проверка брони</td><td>Сервер готов, без него проверка идёт на телефоне</td><td>Разместить сервер с HTTPS</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<style>
+.foot{border-top:1px solid var(--line)}.foot .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;font-size:14px;color:var(--mute)}
+.foot a{color:var(--ink2)}
+</style>
+<footer class="band foot" style="padding-block:28px"><div class="wrap">
+  <span class="brand" style="font-size:18px"><img src="img/logo.svg" width="28" height="28" alt="">SLOTLY — Smart Parking Almaty</span>
+  <span>Твоё место. Твоё время. · <a href="https://github.com/agnetpi/slotly">Исходный код на GitHub</a> · лицензия MIT · данные карты © участники OpenStreetMap</span>
+</div></footer>
+
+<script>
+{
+  const list = document.getElementById('shotList');
+  const step = (d) => { const f = list.querySelector('figure'); list.scrollBy({ left: d * (f.offsetWidth + 18), behavior: 'smooth' }); };
+  document.getElementById('prev').addEventListener('click', () => step(-1));
+  document.getElementById('next').addEventListener('click', () => step(1));
+  list.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
+  for (const c of document.querySelectorAll('.stack td:not([data-l])')) { let i = 0, p = c; while ((p = p.previousElementSibling)) i++; c.dataset.l = c.closest('table').rows[0].cells[i]?.textContent || ''; }
+}
+</script>
+</body>
+</html>

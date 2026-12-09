@@ -1,0 +1,17 @@
+node_modules
+dist
+*.log
+ml/.venv
+release-test/*.apk
+ml/test_days.csv
+catalog/raw/
+catalog/.venv/
+SLOTLY.apk
+release/
+.claude/
+ml/scenarios.csv
+.secrets/
+presentation/
+
+# сервер SLOTLY (локальная база)
+slotly.sqlite*

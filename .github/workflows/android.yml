@@ -1,0 +1,72 @@
+# APK SLOTLY на GitHub: сборка в облаке, без Android Studio на компьютере.
+#   • Вкладка Actions → «APK (Android)» → Run workflow — APK появится в артефактах запуска.
+#   • Тег версии (git tag v2.0.0 && git push --tags) — APK ещё и публикуется в Releases:
+#     SLOTLY-<версия>.apk и SLOTLY.apk (постоянная ссылка …/releases/latest/download/SLOTLY.apk для QR-кода),
+#     а public/manifest.json обновляется, чтобы установленные приложения увидели новую версию.
+# Чтобы APK обновлял уже установленный Parkly, он должен быть подписан тем же ключом:
+#   секрет ANDROID_DEBUG_KEYSTORE = base64 файла ~/.android/debug.keystore с компьютера, где собирались прошлые версии
+#   (base64 -w0 ~/.android/debug.keystore). Без секрета APK соберётся с новым ключом — ставится как отдельная установка.
+name: APK (Android)
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+      - run: npm run build
+      - run: npx cap sync android
+      - name: Ключ подписи (если задан секрет)
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_DEBUG_KEYSTORE }}
+        run: |
+          if [ -n "$KEYSTORE" ]; then mkdir -p ~/.android && echo "$KEYSTORE" | base64 -d > ~/.android/debug.keystore && echo "ключ восстановлен"; else echo "секрета нет — новый ключ"; fi
+      - name: Сборка APK
+        run: |
+          chmod +x android/gradlew
+          cd android && ./gradlew assembleDebug --no-daemon
+      - name: Файлы APK
+        id: apk
+        run: |
+          NAME=$(node -p "require('./release.config.json').versionName")
+          mkdir -p release
+          cp android/app/build/outputs/apk/debug/app-debug.apk "release/SLOTLY-$NAME.apk"
+          cp "release/SLOTLY-$NAME.apk" release/SLOTLY.apk
+          echo "name=$NAME" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SLOTLY-${{ steps.apk.outputs.name }}-apk
+          path: release/SLOTLY-${{ steps.apk.outputs.name }}.apk
+      - name: Релиз и манифест обновлений
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NAME: ${{ steps.apk.outputs.name }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "release/SLOTLY-$NAME.apk" release/SLOTLY.apk --title "SLOTLY $NAME" --notes-file RELEASE_NOTES.md
+          SHA=$(sha256sum "release/SLOTLY-$NAME.apk" | cut -d' ' -f1); SIZE=$(stat -c%s "release/SLOTLY-$NAME.apk")
+          git fetch origin main && git checkout main
+          node -e '
+            const fs = require("fs"); const r = require("./release.config.json");
+            const changes = fs.readFileSync("RELEASE_NOTES.md", "utf8").split("\n").filter((l) => /^[-*] /.test(l)).map((l) => l.slice(2).trim()).slice(0, 8);
+            fs.writeFileSync("public/manifest.json", JSON.stringify({ versionCode: r.versionCode, versionName: r.versionName,
+              publishedAt: new Date().toISOString().slice(0, 10), changes, apkUrl: process.argv[1], sha256: process.argv[2], size: +process.argv[3] }, null, 2) + "\n");
+          ' "https://github.com/${GITHUB_REPOSITORY}/releases/download/${GITHUB_REF_NAME}/SLOTLY-$NAME.apk" "$SHA" "$SIZE"
+          git config user.name "github-actions[bot]"; git config user.email "41898338+github-actions[bot]@users.noreply.github.com"
+          git add public/manifest.json && git commit -m "SLOTLY $NAME: манифест обновлений" && git push origin main
+          # пуш от GITHUB_TOKEN не запускает другие сценарии — сайт с новым манифестом пересобираем явно
+          gh workflow run pages.yml --ref main
