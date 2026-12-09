@@ -12,9 +12,14 @@ interface MapState {
   online: boolean;
   setView: (v: View) => void;
   flyTo: (lat: number, lon: number, zoom?: number) => void;
-  locate: () => Promise<void>;
+  /** Определить геопозицию; fly: false — не двигать карту (например, когда строится маршрут). */
+  locate: (opts?: { fly?: boolean }) => Promise<void>;
+  /** Непрерывно обновлять геопозицию (во время поездки); возвращает функцию остановки. */
+  watch: () => () => void;
   setOnline: (v: boolean) => void;
 }
+let watchId: number | null = null;
+let watchers = 0;
 
 let seq = 0;
 export const useMap = create<MapState>()((set, get) => ({
@@ -25,14 +30,32 @@ export const useMap = create<MapState>()((set, get) => ({
   setView: (view) => set({ view }),
   flyTo: (lat, lon, zoom) => set({ fly: { id: ++seq, lat, lon, zoom } }),
   setOnline: (online) => set({ online }),
-  async locate() {
+  watch() {
+    if (typeof navigator === 'undefined' || !navigator.geolocation) { set({ geo: { status: 'unavailable' } }); return () => {}; }
+    watchers++;
+    if (watchId == null) {
+      if (get().geo.status !== 'ok') set({ geo: { ...get().geo, status: 'asking' } });
+      watchId = navigator.geolocation.watchPosition(
+        (p) => set({ geo: { status: 'ok', lat: p.coords.latitude, lon: p.coords.longitude, acc: p.coords.accuracy } }),
+        (e) => { if (get().geo.status !== 'ok') set({ geo: { status: e.code === e.PERMISSION_DENIED ? 'denied' : e.code === e.TIMEOUT ? 'timeout' : 'unavailable' } }); },
+        { enableHighAccuracy: true, timeout: 15000, maximumAge: 3000 },
+      );
+    }
+    let done = false;
+    return () => {
+      if (done) return;
+      done = true;
+      if (--watchers <= 0 && watchId != null) { navigator.geolocation.clearWatch(watchId); watchId = null; watchers = 0; }
+    };
+  },
+  async locate(opts = {}) {
     if (typeof navigator === 'undefined' || !navigator.geolocation) { set({ geo: { status: 'unavailable' } }); return; }
     set({ geo: { ...get().geo, status: 'asking' } });
     await new Promise<void>((done) => {
       navigator.geolocation.getCurrentPosition(
         (p) => {
           set({ geo: { status: 'ok', lat: p.coords.latitude, lon: p.coords.longitude, acc: p.coords.accuracy } });
-          get().flyTo(p.coords.latitude, p.coords.longitude, 16);
+          if (opts.fly !== false) get().flyTo(p.coords.latitude, p.coords.longitude, 16);
           done();
         },
         (e) => { set({ geo: { status: e.code === e.PERMISSION_DENIED ? 'denied' : e.code === e.TIMEOUT ? 'timeout' : 'unavailable' } }); done(); },

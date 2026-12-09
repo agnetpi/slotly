@@ -1,4 +1,5 @@
 import { useRoute } from './RoutePanel';
+import { useNav } from '../route/navStore';
 import { JAM_COLOR } from '../route/route';
 import { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
@@ -60,6 +61,7 @@ export function MapView({ results, cat, wide, padBottom, onPick, onSelect }: Pro
   const catMarkers = useRef(new Map<string, { m: L.Marker; html: string }>());
   const fixed = useRef<L.LayerGroup | null>(null);
   const walk = useRef<L.LayerGroup | null>(null);
+  const navLayer = useRef<L.LayerGroup | null>(null);
   const [offline, setOffline] = useState(false);
   const [ix, setIx] = useState<CatalogIndex | null>(null);
   const [viewTick, setViewTick] = useState(0);
@@ -74,6 +76,7 @@ export function MapView({ results, cat, wide, padBottom, onPick, onSelect }: Pro
   const pinLotId = useStore((s) => s.pinLotId);
   const lineId = selectedId ?? pinLotId;
   const routeView = useRoute();
+  const nav = useNav();
   const now = useStore((s) => s.sim.now);
   const occ = useStore((s) => s.sim.occ);
   const bookings = useStore((s) => s.bookings);
@@ -102,6 +105,9 @@ export function MapView({ results, cat, wide, padBottom, onPick, onSelect }: Pro
     (m as unknown as { _schema: L.LayerGroup })._schema = schema;
     fixed.current = L.layerGroup().addTo(m);
     walk.current = L.layerGroup().addTo(m);
+    navLayer.current = L.layerGroup().addTo(m);
+    // сдвинули карту рукой во время поездки — перестаём следовать за машиной до кнопки «Где я»
+    m.on('dragstart', () => { if (useNav.getState().active) useNav.getState().setFollow(false); });
     m.on('contextmenu', (e: L.LeafletMouseEvent) => onPickRef.current(e.latlng.lat, e.latlng.lng));
     // «Где моя машина» → «Отметить на карте»: следующее касание ставит точку
     m.on('click', (e: L.LeafletMouseEvent) => { if (useCar.getState().picking) useCar.getState().pick(e.latlng.lat, e.latlng.lng); });
@@ -287,23 +293,39 @@ export function MapView({ results, cat, wide, padBottom, onPick, onSelect }: Pro
     const lot = LOT_BY_ID[lineId] ?? catalogLot(lineId);
     if (!lot) return;
     const rv = routeView.lotId === lineId ? routeView : null;
-    const carR = rv?.mode === 'car' ? rv.car : null;
+    const navOn = nav.active && nav.lotId === lineId && !!nav.route;
+    const carR = navOn ? nav.route : rv?.mode === 'car' ? rv.car : null;
     if (carR) {
-      // маршрут на машине: подложка + участки цветом загруженности (2ГИС) или синий (OSM / по прямой)
+      // альтернативы — серым под основным; нажатие выбирает вариант (до начала поездки)
+      if (!navOn && rv) {
+        for (const alt of rv.alts) {
+          if (alt === carR) continue;
+          const pts = alt.segs.flatMap((sg) => sg.pts);
+          L.polyline(pts, { color: '#FFFCFA', weight: 9, opacity: 0.9, lineCap: 'round', lineJoin: 'round', interactive: false }).addTo(g);
+          L.polyline(pts, { color: '#9A8F8A', weight: 5, opacity: 0.9, lineCap: 'round', lineJoin: 'round' })
+            .on('click', () => useRoute.getState().set({ car: alt })).addTo(g);
+        }
+      }
+      // маршрут на машине: подложка + участки цветом загруженности (2ГИС) или кобальтом (OSM); по прямой — пунктир
       const all: L.LatLng[] = [];
       for (const sg of carR.segs) {
-        L.polyline(sg.pts, { color: '#343236', weight: 10, opacity: 0.6, lineCap: 'round', lineJoin: 'round', interactive: false }).addTo(g);
+        L.polyline(sg.pts, { color: '#FFFCFA', weight: 11, opacity: 0.95, lineCap: 'round', lineJoin: 'round', interactive: false }).addTo(g);
         sg.pts.forEach(([la, lo]) => all.push(L.latLng(la, lo)));
       }
       for (const sg of carR.segs) {
-        L.polyline(sg.pts, { color: sg.jam ? JAM_COLOR[sg.jam] : '#2F7BEA', weight: 6, lineCap: 'round', lineJoin: 'round', interactive: false,
+        L.polyline(sg.pts, { color: sg.jam ? JAM_COLOR[sg.jam] : '#3023B8', weight: 7, lineCap: 'round', lineJoin: 'round', interactive: false,
           dashArray: carR.source === 'line' ? '10 10' : undefined }).addTo(g);
       }
       if (all.length) {
-        L.circleMarker(all[0], { radius: 7, color: '#fff', weight: 3, fillColor: '#2F7BEA', fillOpacity: 1, interactive: false }).addTo(g);
+        L.circleMarker(all[0], { radius: 7, color: '#fff', weight: 3, fillColor: '#3023B8', fillOpacity: 1, interactive: false }).addTo(g);
+        L.circleMarker(all[all.length - 1], { radius: 7, color: '#3023B8', weight: 3, fillColor: '#fff', fillOpacity: 1, interactive: false }).addTo(g);
         const b = L.latLngBounds(all);
-        if (!m.getBounds().pad(-0.1).contains(b)) m.flyToBounds(b.pad(0.25), { ...pads(), maxZoom: 17, duration: 0.5 });
+        if (!navOn && !m.getBounds().pad(-0.1).contains(b)) m.flyToBounds(b.pad(0.25), { ...pads(), maxZoom: 17, duration: 0.5 });
       }
+    } else if (rv?.mode === 'car') {
+      // автомобильный маршрут ещё строится — только показываем парковку, без пешей линии
+      const p = m.latLngToContainerPoint([lot.lat, lot.lon]);
+      if (p.y > m.getSize().y - padRef.current - 30 || p.y < 90) m.panTo([lot.lat, lot.lon], { duration: 0.4 });
     } else if (rv?.mode === 'walk' && rv.walk && !(destination && destination.kind !== 'city')) {
       // пешком от вас до парковки (без места назначения)
       const line = rv.walk.segs.flatMap((sg) => sg.pts);
@@ -333,7 +355,19 @@ export function MapView({ results, cat, wide, padBottom, onPick, onSelect }: Pro
       if (dx || dy) m.panBy([dx, dy], { duration: 0.4 });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [lineId, destination, routeView]);
+  }, [lineId, destination, routeView, nav.active, nav.route]);
+
+  // поездка: отметка машины и следование за ней
+  useEffect(() => {
+    const g = navLayer.current, m = map.current; if (!g || !m) return;
+    g.clearLayers();
+    if (!nav.active || !nav.pos) return;
+    L.marker(nav.pos, {
+      icon: L.divIcon({ className: 'mk', iconSize: [0, 0], html: `<div class="navme${nav.sim ? ' navme--sim' : ''}"><span></span></div>` }),
+      keyboard: false, zIndexOffset: 3000, interactive: false,
+    }).addTo(g);
+    if (nav.follow) m.setView(nav.pos, Math.max(m.getZoom(), 16.5), { animate: true, duration: 0.6 } as L.ZoomPanOptions);
+  }, [nav.active, nav.pos, nav.follow, nav.sim]);
 
   const geoMsg = geo.status === 'denied' ? 'Нет доступа к геолокации. Разрешите его SLOTLY в настройках телефона или найдите место поиском.'
     : geo.status === 'unavailable' ? 'Не удалось определить местоположение: включите геолокацию на телефоне.'

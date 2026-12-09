@@ -152,7 +152,7 @@ export function LotDetail({ o, onBack, onBook, onMethod }: Props) {
       )}
 
       <MeasurementLine lotId={lot.id} />
-      <RoutePanel lotId={lot.id} lot={{ lat: lot.lat, lon: lot.lon, entr }} dest={destination} />
+      <RoutePanel lotId={lot.id} lotName={lot.name} lot={{ lat: lot.lat, lon: lot.lon, entr }} dest={destination} />
       <div className="row detail__nav">
         <a className="btn btn--dark btn--grow" href={nav.href} target="_blank" rel="noreferrer"><Icon name="route" size={18} /> {nav.text}</a>
       </div>

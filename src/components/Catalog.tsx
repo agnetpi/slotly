@@ -175,7 +175,7 @@ export function CatalogDetail({ id, onBack, onDemoPay }: { id: string; onBack: (
         <button className="btn btn--ghost btn--full" onClick={() => onDemoPay({ name: lotTitle(lot), fee: feeText(lot) })}>Попробовать демооплату</button>
         <p className="muted small">Тестовый платёж {tenge(DEMO_PAY.amount)} за {fmtDur(DEMO_PAY.durationMin)}, без списания и брони.</p>
       </div>
-      <RoutePanel lotId={lot.id} lot={{ lat: lot.lat, lon: lot.lon, entr: lot.entr }} dest={destination} />
+      <RoutePanel lotId={lot.id} lotName={lot.name || "Парковка"} lot={{ lat: lot.lat, lon: lot.lon, entr: lot.entr }} dest={destination} />
       <dl className="facts">
         {rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd className={v === NO_DATA ? 'nodata' : ''}>{v}</dd></div>)}
       </dl>

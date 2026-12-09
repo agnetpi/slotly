@@ -1,0 +1,19 @@
+# Проверка маршрутов по Алматы на настоящем маршрутизаторе: машина по дорогам, пешком отдельно, альтернативы, манёвры.
+# Запускается вручную (Actions → «Проверка маршрутов» → Run workflow) и при изменении src/route/.
+name: Проверка маршрутов
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['src/route/**', 'scripts/route-check.ts']
+permissions:
+  contents: read
+jobs:
+  routes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/route-check.ts

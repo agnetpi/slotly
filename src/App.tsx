@@ -7,6 +7,8 @@ import { Results } from './components/Results';
 import { LotDetail } from './components/LotDetail';
 import { BookFlow, bookFlowState } from './components/BookFlow';
 import { Profile } from './components/Profile';
+import { NavPanel } from './components/NavPanel';
+import { useNav } from './route/navStore';
 import { useT } from './i18n';
 import { Trips } from './components/Trips';
 import { Saved } from './components/Saved';
@@ -56,6 +58,7 @@ export default function App() {
   const conflictCount = useStore((s) => s.bookings.filter((b) => b.status === 'active' && b.conflict?.status === 'open').length);
   const unread = useStore((s) => s.inbox.filter((i) => !i.read).length);
   const t = useT();
+  const navOn = useNav((s) => s.active);
   const [demo, setDemo] = useState(false);
   const [eventDemo, setEventDemo] = useState(false);
   const [aiScreen, setAiScreen] = useState(false);
@@ -90,6 +93,8 @@ export default function App() {
   useEffect(() => { if (tab !== 'map') setSnap('full'); else setSnap('half'); }, [tab]);
   useEffect(() => { if (destination) setSnap('half'); }, [destination]);
   useEffect(() => { if (selectedId) setSnap((s) => (s === 'peek' ? 'half' : s)); }, [selectedId]);
+  // поездка: карта на весь экран, шторка свёрнута; закончили — снова наполовину
+  useEffect(() => { if (navOn) setSnap('peek'); else if (tab === 'map') setSnap('half'); }, [navOn]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Кнопка «Назад» на Android: поле ввода → окна → Пин → карточка → список → точка → выход по второму нажатию
   const back = useRef(() => {});
@@ -97,7 +102,8 @@ export default function App() {
   back.current = () => {
     const a = document.activeElement as HTMLElement | null;
     if (a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA')) { a.blur(); return; }
-    if (updScreen) useUpdates.getState().closeScreen();
+    if (useNav.getState().active) useNav.getState().stop();
+    else if (updScreen) useUpdates.getState().closeScreen();
     else if (confirmOpen) {
       setConfirmOpen(false);
       // окно закрылось — таймер оплаты в нём погашен (usePayAttempt), брони и чека не будет
@@ -137,7 +143,7 @@ export default function App() {
   const sheetH = dragH ?? snapPx(snap, H);
   const sheetTop = pinFull ? '0px' : `calc(${H - sheetH}px - var(--tab-h) - var(--safe-b))`;
   const sheetHeight: number | string = pinFull ? (pinTyping ? `${kb.h - DOCK}px` : `calc(${H - DOCK}px - var(--tab-h) - var(--safe-b))`) : sheetH;
-  const showBar = tab === 'map' && !searchTyping;
+  const showBar = tab === 'map' && !searchTyping && !navOn;
   const barTop = pinFull ? (pinTyping ? `${kb.h - DOCK}px` : `calc(${H - DOCK}px - var(--tab-h) - var(--safe-b))`)
     : `calc(${H - sheetH - BAR}px - var(--tab-h) - var(--safe-b))`;
   const padBottom = sheetH + TAB + BAR;
@@ -190,7 +196,7 @@ export default function App() {
   const bar = showBar && <PinBar open={pinOpen} dock={pinFull} onOpen={openPin} style={wide ? {} : { top: barTop }} />;
 
   return (
-    <div className={`app ${wide ? 'app--wide' : 'app--phone'} ${kb.open ? 'kb-open' : ''} ${pinFull ? 'app--pin' : ''}`} style={wide ? undefined : { height: H }}>
+    <div className={`app ${wide ? 'app--wide' : 'app--phone'} ${kb.open ? 'kb-open' : ''} ${pinFull ? 'app--pin' : ''} ${navOn ? 'app--nav' : ''}`} style={wide ? undefined : { height: H }}>
       <MapView results={tab === 'map' ? demoResults : null} cat={tab === 'map' && !demoResults ? cat.r : null} wide={wide}
         padBottom={padBottom} onPick={onPick} onSelect={(id) => { setTab('map'); setPinOpen(false); selectLot(id); }} />
 
@@ -213,6 +219,7 @@ export default function App() {
         </>
       )}
 
+      {navOn && tab === 'map' && <NavPanel />}
       <Toasts />
       <UpdateBanner />
       {updScreen && <UpdateScreen />}

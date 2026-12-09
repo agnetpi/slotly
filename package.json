@@ -8,6 +8,7 @@
     "build": "tsc -p tsconfig.json && vite build",
     "preview": "vite preview --host --port 4173",
     "test": "vitest run",
+    "routes:check": "node scripts/route-check.ts",
     "test:server": "node --test server/test/server.test.ts server/test/api-client.test.ts server/test/multiprocess.test.ts",
     "server": "node server/index.ts",
     "server:seed": "npx --yes tsx scripts/server-seed.ts server/lots.seed.json",
