@@ -1,6 +1,6 @@
 # APK SLOTLY на GitHub: сборка в облаке, без Android Studio на компьютере.
 #   • Вкладка Actions → «APK (Android)» → Run workflow — APK появится в артефактах запуска.
-#   • Тег версии (git tag v2.0.0 && git push --tags) — APK ещё и публикуется в Releases:
+#   • Новый выпуск: Releases → Draft a new release → тег v2.0.0 → Publish release. Сценарий соберёт APK и прикрепит к выпуску
 #     SLOTLY-<версия>.apk и SLOTLY.apk (постоянная ссылка …/releases/latest/download/SLOTLY.apk для QR-кода),
 #     а public/manifest.json обновляется, чтобы установленные приложения увидели новую версию.
 # Чтобы APK обновлял уже установленный Parkly, он должен быть подписан тем же ключом:
@@ -8,8 +8,8 @@
 #   (base64 -w0 ~/.android/debug.keystore). Без секрета APK соберётся с новым ключом — ставится как отдельная установка.
 name: APK (Android)
 on:
-  push:
-    tags: ['v*']
+  release:
+    types: [published]
   workflow_dispatch:
 permissions:
   contents: write
@@ -57,7 +57,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           NAME: ${{ steps.apk.outputs.name }}
         run: |
-          gh release create "$GITHUB_REF_NAME" "release/SLOTLY-$NAME.apk" release/SLOTLY.apk --title "SLOTLY $NAME" --notes-file RELEASE_NOTES.md
+          # выпуск уже создан на сайте — прикрепляем к нему файлы (повторный запуск заменит их)
+          gh release upload "$GITHUB_REF_NAME" "release/SLOTLY-$NAME.apk" release/SLOTLY.apk --clobber
           SHA=$(sha256sum "release/SLOTLY-$NAME.apk" | cut -d' ' -f1); SIZE=$(stat -c%s "release/SLOTLY-$NAME.apk")
           git fetch origin main && git checkout main
           node -e '
@@ -67,6 +68,7 @@ jobs:
               publishedAt: new Date().toISOString().slice(0, 10), changes, apkUrl: process.argv[1], sha256: process.argv[2], size: +process.argv[3] }, null, 2) + "\n");
           ' "https://github.com/${GITHUB_REPOSITORY}/releases/download/${GITHUB_REF_NAME}/SLOTLY-$NAME.apk" "$SHA" "$SIZE"
           git config user.name "github-actions[bot]"; git config user.email "41898338+github-actions[bot]@users.noreply.github.com"
-          git add public/manifest.json && git commit -m "SLOTLY $NAME: манифест обновлений" && git push origin main
+          git add public/manifest.json
+          if git diff --cached --quiet; then echo "манифест не изменился"; else git commit -m "SLOTLY $NAME: манифест обновлений" && git push origin main; fi
           # пуш от GITHUB_TOKEN не запускает другие сценарии — сайт с новым манифестом пересобираем явно
           gh workflow run pages.yml --ref main

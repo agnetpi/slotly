@@ -29,11 +29,9 @@ QR-коды в `site/img/` ведут именно на эти адреса: `qr
 3. **Ключ подписи (необязательно; нужен, только если на телефонах уже стоит Parkly и SLOTLY должен встать поверх):** на компьютере, где собирались прошлые APK,
    выполнить `base64 -w0 ~/.android/debug.keystore`, а результат сохранить в Settings → Secrets and variables → Actions →
    New repository secret, имя `ANDROID_DEBUG_KEYSTORE`. Без этого APK соберётся, но поставится только после удаления Parkly.
-4. **Выпустить APK:**
-   ```bash
-   git tag v2.0.0 && git push origin v2.0.0
-   ```
-   Сценарий «APK (Android)» соберёт APK, создаст релиз с файлами `SLOTLY-2.0.0.apk` и `SLOTLY.apk`, обновит
+4. **Выпустить APK:** в репозитории **Releases → Draft a new release** (создать выпуск) → **Choose a tag** → впишите `v2.0.0`
+   → **Create new tag** → заголовок `SLOTLY 2.0.0`, описание можно скопировать из `RELEASE_NOTES.md` → **Publish release**.
+   Сценарий «APK (Android)» соберёт APK, прикрепит к выпуску файлы `SLOTLY-2.0.0.apk` и `SLOTLY.apk`, обновит
    `public/manifest.json` и пересоберёт сайт. После этого QR-код APK начинает скачивать файл.
    Проверочная сборка без релиза: Actions → «APK (Android)» → Run workflow, APK будет в артефактах запуска.
 
