@@ -33,6 +33,9 @@ export function NavPanel() {
   const booking = useStore((s) => s.bookings.find((b) => b.status === 'active' && b.lotId === nav.lotId && b.spaceId && !b.checkedInAt));
   const pushNotice = useStore((s) => s.pushNotice);
   const lastReroute = useRef(0);
+  // демо-поездка идёт быстрее реальной — время прибытия фиксируем по плану на старте (и после перестроения)
+  const plannedEta = useRef<{ route: unknown; at: number } | null>(null);
+  if (nav.route && plannedEta.current?.route !== nav.route) plannedEta.current = { route: nav.route, at: simNow + nav.route.durS * 1000 };
 
   // настоящая поездка: следим за геопозицией
   useEffect(() => {
@@ -75,7 +78,7 @@ export function NavPanel() {
 
   if (!nav.active || !nav.route) return null;
   const p = nav.prog;
-  const clock = nav.sim ? simNow : Date.now();
+  const eta = nav.sim ? plannedEta.current!.at : Date.now() + (p?.leftS ?? nav.route.durS) * 1000;
   const hasDest = !!destination && destination.kind !== 'city';
 
   const walkOn = () => {
@@ -117,7 +120,7 @@ export function NavPanel() {
       <div className="navbot">
         <div className="navbot__left">
           <b className="num">{fmtDur(p?.leftS ?? nav.route.durS)}</b>
-          <small className="num">{fmtDist(p?.leftM ?? nav.route.distM)} · прибытие {fmtTime(clock + (p?.leftS ?? nav.route.durS) * 1000)}</small>
+          <small className="num">{fmtDist(p?.leftM ?? nav.route.distM)} · прибытие {fmtTime(eta)}</small>
           {nav.sim && <small className="navbot__sim">Демо-поездка: геопозиция не определена, движение симулируется</small>}
           {!nav.sim && p?.offRoute && <small className="navbot__sim">Вы в стороне от маршрута: {Math.round(p.off)} м</small>}
         </div>

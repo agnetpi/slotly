@@ -129,7 +129,23 @@ const TURN_TEXT: Record<Turn, string> = {
   'slight-right': 'Держитесь правее', 'sharp-left': 'Резко налево', 'sharp-right': 'Резко направо', straight: 'Продолжайте прямо',
   uturn: 'Развернитесь', roundabout: 'Въезжайте на круговое движение', arrive: 'Вы прибыли',
 };
-export function stepText(turn: Turn, name: string, mode: RouteMode = 'car'): string {
+/**
+ * Название улицы для подсказки по-русски. В OpenStreetMap Алматы улицы часто подписаны по-казахски:
+ * «Достық даңғылы» → «пр. Достык», «Гоголь көшесі» → «ул. Гоголь», «Орбита-1 шағын ауданы» → «мкр. Орбита-1».
+ */
+const KZ_TYPE: [RegExp, string][] = [
+  [/\s+даңғылы$/i, 'пр.'], [/\s+көшесі$/i, 'ул.'], [/\s+шағын ауданы$/i, 'мкр.'], [/\s+тас жолы$/i, 'шоссе'],
+  [/\s+бульвары$/i, 'бульвар'], [/\s+алаңы$/i, 'пл.'], [/\s+тұйығы$/i, 'тупик'], [/\s+жолы$/i, 'дорога'],
+];
+const KZ_CHARS: Record<string, string> = { 'ә': 'а', 'ғ': 'г', 'қ': 'к', 'ң': 'н', 'ө': 'о', 'ұ': 'у', 'ү': 'у', 'һ': 'х', 'і': 'и',
+  'Ә': 'А', 'Ғ': 'Г', 'Қ': 'К', 'Ң': 'Н', 'Ө': 'О', 'Ұ': 'У', 'Ү': 'У', 'Һ': 'Х', 'І': 'И' };
+export function ruStreet(name: string): string {
+  let n = name.trim();
+  for (const [re, t] of KZ_TYPE) if (re.test(n)) { n = `${t} ${n.replace(re, '')}`; break; }
+  return n.replace(/[әғқңөұүһіӘҒҚҢӨҰҮҺІ]/g, (c) => KZ_CHARS[c] ?? c);
+}
+export function stepText(turn: Turn, rawName: string, mode: RouteMode = 'car'): string {
+  const name = rawName ? ruStreet(rawName) : '';
   if (turn === 'arrive') return mode === 'car' ? 'Вы у парковки' : 'Вы на месте';
   if (turn === 'depart') return name ? `${mode === 'car' ? 'Езжайте' : 'Идите'} по ${name}` : TURN_TEXT.depart;
   return name ? `${TURN_TEXT[turn]} — ${name}` : TURN_TEXT[turn];

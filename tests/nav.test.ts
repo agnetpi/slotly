@@ -1,7 +1,7 @@
 // Автомобильная навигация: разбор OSRM (основной + альтернативы, манёвры по-русски), прогресс по маршруту,
 // сход с маршрута, прибытие, демо-движение.
 import { expect, test } from 'vitest';
-import { parseOsrm, osrmUrl, stepText, type Route } from '../src/route/route';
+import { parseOsrm, osrmUrl, stepText, ruStreet, type Route } from '../src/route/route';
 import { lineOf, progress, pointAt, inDist, altLabel, dist, OFF_ROUTE_M } from '../src/route/nav';
 
 // Ответ OSRM в формате routing.openstreetmap.de (overview=full, geometries=geojson, steps=true, alternatives):
@@ -84,4 +84,12 @@ test('подписи расстояний до манёвра', () => {
   expect(inDist(87)).toBe('Через 90 м');
   expect(inDist(430)).toBe('Через 450 м');
   expect(inDist(1240)).toBe('Через 1,2 км');
+});
+
+test('казахские названия улиц из OpenStreetMap — по-русски в подсказках', () => {
+  expect(ruStreet('Достық даңғылы')).toBe('пр. Достык');
+  expect(ruStreet('Гоголь көшесі')).toBe('ул. Гоголь');
+  expect(ruStreet('Орбита-1 шағын ауданы')).toBe('мкр. Орбита-1');
+  expect(ruStreet('проспект Абая')).toBe('проспект Абая');
+  expect(stepText('left', 'Төле би көшесі')).toBe('Поверните налево — ул. Толе би');
 });

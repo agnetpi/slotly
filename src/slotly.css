@@ -370,3 +370,4 @@ h1, h2, h3, .modal__title, .results__head h2, .trips h2, .savedv h2, .empty h2, 
   .navme { animation: navPulse 1.8s ease-in-out infinite; }
   @keyframes navPulse { 50% { box-shadow: 0 0 0 4px #fff, 0 0 0 16px rgba(48, 35, 184, 0.10), 0 4px 10px rgba(52, 50, 54, 0.3); } }
 }
+.route__go .btn { white-space: nowrap; }
