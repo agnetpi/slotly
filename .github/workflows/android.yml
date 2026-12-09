@@ -3,9 +3,8 @@
 #   • Новый выпуск: Releases → Draft a new release → тег v2.0.0 → Publish release. Сценарий соберёт APK и прикрепит к выпуску
 #     SLOTLY-<версия>.apk и SLOTLY.apk (постоянная ссылка …/releases/latest/download/SLOTLY.apk для QR-кода),
 #     а public/manifest.json обновляется, чтобы установленные приложения увидели новую версию.
-# Чтобы APK обновлял уже установленный Parkly, он должен быть подписан тем же ключом:
-#   секрет ANDROID_DEBUG_KEYSTORE = base64 файла ~/.android/debug.keystore с компьютера, где собирались прошлые версии
-#   (base64 -w0 ~/.android/debug.keystore). Без секрета APK соберётся с новым ключом — ставится как отдельная установка.
+# ОБЯЗАТЕЛЬНО: секрет ANDROID_DEBUG_KEYSTORE (base64 файла debug.keystore). Каждая сборка идёт на новой машине,
+# и без постоянного ключа каждый APK подписан своим случайным ключом — Android откажется ставить его поверх прошлой версии.
 name: APK (Android)
 on:
   release:
@@ -34,7 +33,8 @@ jobs:
         env:
           KEYSTORE: ${{ secrets.ANDROID_DEBUG_KEYSTORE }}
         run: |
-          if [ -n "$KEYSTORE" ]; then mkdir -p ~/.android && echo "$KEYSTORE" | base64 -d > ~/.android/debug.keystore && echo "ключ восстановлен"; else echo "секрета нет — новый ключ"; fi
+          if [ -n "$KEYSTORE" ]; then mkdir -p ~/.android && echo "$KEYSTORE" | base64 -d > ~/.android/debug.keystore && echo "ключ восстановлен"
+          else echo "::warning title=Нет ключа подписи::Секрет ANDROID_DEBUG_KEYSTORE не задан — APK подписан случайным ключом и НЕ установится поверх прошлой версии (см. docs/PUBLISH.md)"; fi
       - name: Сборка APK
         run: |
           chmod +x android/gradlew
