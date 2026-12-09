@@ -63,5 +63,6 @@ export default defineConfig({
       },
     }),
   ],
-  test: { environment: 'node', setupFiles: ['./tests/setup.ts'] },
+  // server/test — тесты сервера на node:test, запускаются отдельно: npm run test:server
+  test: { environment: 'node', setupFiles: ['./tests/setup.ts'], include: ['tests/**/*.test.ts'] },
 });
