@@ -20,6 +20,8 @@ import { WhyML } from './WhyML';
 import { VisionCount } from './Vision';
 import { ReportBox } from './Report';
 import { SpacePeek } from './SpacePeek';
+import { TipCard } from './Guide';
+import { KIND_TIPS } from '../slotly/tips';
 
 interface Props { o: Option; onBack: () => void; onBook: () => void; onMethod: () => void }
 
@@ -102,6 +104,7 @@ export function LotDetail({ o, onBack, onBook, onMethod }: Props) {
         </button>
       )}
       {canBook && <SpacePeek lot={lot} eta={o.eta} durationMin={o.durationMin} onOpen={onBook} />}
+      <TipCard tip={KIND_TIPS[lot.kind]} />
 
       {o.available && (
         <>
@@ -117,11 +120,11 @@ export function LotDetail({ o, onBack, onBook, onMethod }: Props) {
             <ForecastLine freeNow={o.freeNow} fc={o.fc} eta={o.eta} source={o.fcSource} />
             <ForecastChart fc={hour} now={now} eta={o.eta} ml={mlPoints} />
             <p className="chart__legend">
-              <span className="lg lg--ml" /> ML-модель на 5, 10 и 15 мин
-              <span className="lg lg--heur" /> эвристика на час
+              <span className="lg lg--ml" /> точный прогноз на 5–15 мин
+              <span className="lg lg--heur" /> примерный на час вперёд
             </p>
             {o.fcSource === 'heuristic' && (
-              <p className="small muted">До приезда {o.driveMin} мин — дальше 15 минут модель не обучена, поэтому прогноз к приезду считает эвристика потоков.</p>
+              <p className="small muted">До приезда {o.driveMin} мин — на такой срок точный прогноз не считается, поэтому показан примерный: по обычной загрузке в это время.</p>
             )}
             {o.fcSource === 'ml' && <WhyML lot={lot} now={now} driveMin={o.driveMin} occNow={occ} hist={hist} bookings={bookings} />}
             <p className="block__why">

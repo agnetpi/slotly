@@ -371,3 +371,80 @@ h1, h2, h3, .modal__title, .results__head h2, .trips h2, .savedv h2, .empty h2, 
   @keyframes navPulse { 50% { box-shadow: 0 0 0 4px #fff, 0 0 0 16px rgba(48, 35, 184, 0.10), 0 4px 10px rgba(52, 50, 54, 0.3); } }
 }
 .route__go .btn { white-space: nowrap; }
+
+/* ───────── понятный интерфейс для новичков */
+.hero--compact { grid-template-columns: minmax(0, 1fr) 132px; align-items: center; padding: 14px 14px 10px 18px; }
+.hero--compact .slogan { font-size: 24px; }
+.hero--compact .hero__art { width: 132px; margin: 0; }
+.where { display: flex; align-items: center; gap: 14px; width: 100%; padding: 16px 18px; border: 0; border-radius: 24px; text-align: left;
+  background: var(--surface); color: var(--charcoal); box-shadow: inset 0 0 0 2px var(--cobalt), 0 8px 20px rgba(48, 35, 184, 0.12); }
+.where svg { color: var(--cobalt); flex: none; }
+.where b { display: block; font: 600 20px/1.2 var(--f-display); }
+.where small { color: var(--muted); font-size: 13.5px; }
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.tile { display: grid; gap: 2px; justify-items: start; padding: 14px; min-height: 96px; border: 0; border-radius: 22px; background: var(--cream); color: var(--charcoal); text-align: left; }
+.tile svg { color: var(--cobalt); margin-bottom: 6px; }
+.tile b { font-size: 15.5px; font-weight: 600; line-height: 1.25; }
+.tile small { color: var(--muted); font-size: 12.5px; }
+.tile:active { background: var(--cream-deep); }
+.nextbk { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px; border: 0; border-radius: 22px; background: var(--cobalt); color: #fff; text-align: left; }
+.nextbk__space { flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 16px; background: rgba(255, 255, 255, 0.16); }
+.nextbk__space small { font-size: 10px; opacity: 0.85; margin-bottom: -4px; }
+.nextbk__space b { font: 600 17px var(--f-display); }
+.nextbk__txt { flex: 1; display: grid; min-width: 0; }
+.nextbk__txt small { font-size: 12px; opacity: 0.85; }
+.nextbk__txt b { font-weight: 600; }
+.nextbk__txt span { font-size: 13px; opacity: 0.92; }
+.nextbk__go { transform: rotate(180deg); flex: none; }
+.more { border-radius: 20px; background: var(--milk); }
+.more summary { cursor: pointer; padding: 14px 16px; color: var(--text-2); font-weight: 500; list-style-position: inside; }
+.more__body { display: grid; gap: 12px; padding: 0 12px 14px; }
+.legend-line { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; margin: -2px 2px 10px; color: var(--text-2); }
+.legend-line span { display: inline-flex; align-items: center; gap: 6px; }
+.legend-line .dot { width: 10px; height: 10px; }
+
+.hint { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; margin: 4px 0 10px; border-radius: 18px; background: var(--cobalt-soft); color: var(--cobalt); font-size: 14px; animation: drop 0.25s ease; }
+.hint svg { flex: none; margin-top: 2px; }
+.hint span { flex: 1; color: var(--charcoal); }
+.hint .link { flex: none; font-weight: 600; }
+
+.tip { border-radius: 18px; background: #FBEEDD; color: var(--charcoal); overflow: hidden; }
+.tip__head { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px; border: 0; background: none; text-align: left; color: inherit; }
+.tip__head > span:nth-child(2) { flex: 1; display: grid; }
+.tip__head small { color: var(--tight-ink); font-size: 11.5px; font-weight: 600; }
+.tip__head b { font-size: 14.5px; font-weight: 600; }
+.tip__ic { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 10px; background: var(--surface); color: var(--tight-ink); }
+.tip ul { margin: 0; padding: 0 14px 12px 34px; display: grid; gap: 6px; font-size: 14px; line-height: 1.45; }
+.navtop--arrive .tip { width: 100%; }
+
+.help { display: grid; gap: 10px; padding: 12px 14px; border-radius: 20px; background: var(--cream); }
+.switch { display: flex; align-items: center; gap: 12px; font-size: 14.5px; cursor: pointer; }
+.switch input { appearance: none; flex: none; width: 46px; height: 28px; margin: 0; border-radius: 999px; background: var(--brown-soft); position: relative; transition: background-color 0.18s ease; cursor: pointer; }
+.switch input::after { content: ''; position: absolute; left: 3px; top: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: var(--shadow-sm); transition: transform 0.18s ease; }
+.switch input:checked { background: var(--cobalt); }
+.switch input:checked::after { transform: translateX(18px); }
+.switch input:focus-visible { outline: 2.5px solid var(--cobalt); outline-offset: 2px; }
+.help .btn { justify-self: start; }
+.faq { display: grid; gap: 6px; }
+.faq details { border-radius: 16px; background: var(--cream); }
+.faq summary { cursor: pointer; padding: 12px 14px; font-weight: 500; }
+.faq p { padding: 0 14px 12px; color: var(--text-2); font-size: 14px; }
+
+.ob { position: fixed; inset: 0; z-index: 1500; display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto auto; gap: 14px;
+  padding: calc(16px + env(safe-area-inset-top, 0px)) 22px calc(20px + env(safe-area-inset-bottom, 0px)); background: var(--milk); overflow-y: auto; }
+.ob__top { display: flex; justify-content: space-between; align-items: center; }
+.ob__brand { display: inline-flex; align-items: center; gap: 8px; }
+.ob__art { display: grid; place-items: center; min-height: 180px; border-radius: 32px; background: var(--cream); }
+.ob__art svg { width: min(78%, 320px); height: auto; }
+.ob__body { display: grid; gap: 10px; max-width: 34em; }
+.ob__body h1 { font: 600 28px/1.15 var(--f-display); }
+.ob__body p { color: var(--text-2); font-size: 16px; line-height: 1.5; }
+.ob__dots { display: flex; gap: 6px; }
+.ob__dots i { width: 8px; height: 8px; border-radius: 4px; background: var(--brown-soft); transition: width 0.2s ease; }
+.ob__dots i.on { width: 24px; background: var(--cobalt); }
+.ob__bar { display: flex; gap: 10px; }
+.ob__choice { display: grid; gap: 10px; width: 100%; }
+@media (min-width: 700px) { .ob { padding-inline: max(22px, calc(50vw - 280px)); } }
+
+/* крупный текст: панели, окна и вкладки, без масштабирования карты */
+.big-text .sheet__body, .big-text .side__body, .big-text .modal__box, .big-text .tabbar, .big-text .navtop, .big-text .navbot, .big-text .toasts { zoom: 1.14; }

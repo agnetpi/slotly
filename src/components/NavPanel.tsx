@@ -11,6 +11,8 @@ import { fmtDist } from '../engine/geo';
 import { fmtTime } from '../engine/time';
 import { checkIn } from '../slotly/backend';
 import { Icon } from './Icon';
+import { TipCard } from './Guide';
+import { STEP_TIPS } from '../slotly/tips';
 
 const ANGLE: Partial<Record<Turn, number>> = { straight: 0, 'slight-right': 45, right: 90, 'sharp-right': 135, 'slight-left': -45, left: -90, 'sharp-left': -135, depart: 0, arrive: 0 };
 
@@ -100,6 +102,7 @@ export function NavPanel() {
           {booking && <button className="btn btn--soft btn--sm" onClick={() => { void checkIn(booking.id); pushNotice({ kind: 'success', title: 'Отмечено: вы на месте', text: `Место ${booking.spaceLabel}` }); }}>Я на месте · {booking.spaceLabel}</button>}
           <button className="btn btn--ghost btn--sm" onClick={() => useNav.getState().stop()}>Готово</button>
         </div>
+        <TipCard tip={STEP_TIPS.arrive} />
       </div>
     );
   }

@@ -8,6 +8,7 @@ import { LotDetail } from './components/LotDetail';
 import { BookFlow, bookFlowState } from './components/BookFlow';
 import { Profile } from './components/Profile';
 import { NavPanel } from './components/NavPanel';
+import { Onboarding } from './components/Guide';
 import { useNav } from './route/navStore';
 import { useT } from './i18n';
 import { Trips } from './components/Trips';
@@ -59,6 +60,9 @@ export default function App() {
   const unread = useStore((s) => s.inbox.filter((i) => !i.read).length);
   const t = useT();
   const navOn = useNav((s) => s.active);
+  const onboarded = useStore((s) => s.onboarded);
+  const bigText = useStore((s) => s.bigText);
+  useEffect(() => { document.documentElement.classList.toggle('big-text', bigText); }, [bigText]);
   const [demo, setDemo] = useState(false);
   const [eventDemo, setEventDemo] = useState(false);
   const [aiScreen, setAiScreen] = useState(false);
@@ -221,6 +225,7 @@ export default function App() {
 
       {navOn && tab === 'map' && <NavPanel />}
       <Toasts />
+      {!onboarded && <Onboarding />}
       <UpdateBanner />
       {updScreen && <UpdateScreen />}
       {demo && <DemoPanel onClose={() => setDemo(false)} selected={selected} onEvent={() => { setDemo(false); setEventDemo(true); }} />}

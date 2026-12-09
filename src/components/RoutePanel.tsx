@@ -11,6 +11,8 @@ import { ALMATY_BOUNDS, type Place } from '../data/places';
 import { fmtDist } from '../engine/geo';
 import { fmtTime } from '../engine/time';
 import { Icon } from './Icon';
+import { TipCard } from './Guide';
+import { STEP_TIPS } from '../slotly/tips';
 
 /** Что сейчас нарисовано на карте: маршруты для выбранной парковки. car — выбранный автомобильный, alts — все варианты. */
 interface RouteView {
@@ -153,6 +155,7 @@ export function RoutePanel({ lotId, lotName, lot, dest }: Props) {
                   </button>
                 </div>
               )}
+              {mode === 'car' && <TipCard tip={STEP_TIPS.nav} />}
               <p className="route__src small muted">Маршрут: {mode === 'car' ? SRC[r.source] : SRC_WALK[r.source]}{r.source === '2gis' && mode === 'car' ? ', пробки сейчас' : ''}.
                 {mode === 'car' && !from?.me && ' Без геопозиции «Начать маршрут» покажет демо-поездку.'}</p>
               {mode === 'car' && !get2gisKey() && <div className="row"><button className="btn btn--dark btn--sm" onClick={openKey}>Включить пробки 2ГИС</button></div>}

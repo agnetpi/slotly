@@ -15,6 +15,8 @@ import { useT } from '../i18n';
 import { Modal } from './Modal';
 import { Icon } from './Icon';
 import { KaspiSheet, usePayAttempt } from './Kaspi';
+import { Hint, TipCard } from './Guide';
+import { STEP_TIPS } from '../slotly/tips';
 
 /** Для системной «Назад»: завершена ли бронь и идёт ли «Оплачиваю…». */
 export const bookFlowState = { done: false, paying: false };
@@ -111,6 +113,8 @@ export function BookFlow({ lot, destName, defaultArrive, defaultDuration, onClos
         {step === 'space' && (
           <>
             {error && <div className="banner banner--off"><Icon name="info" size={18} /><span>{error}</span></div>}
+            <Hint id="space-map">Белые места — свободны. Нажмите на любое или «Выбрать за меня», затем «Дальше».</Hint>
+            <TipCard tip={STEP_TIPS.space} />
             {loading ? <div className="skeleton"><span /><span /></div> : (
               <SpaceMap lot={lot} states={states} selected={spaceId} onSelect={setSpaceId} />
             )}

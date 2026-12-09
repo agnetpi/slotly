@@ -9,6 +9,8 @@ import { BookingError, callOperator, findAlternatives, moveBooking, requestRefun
 import { useT } from '../i18n';
 import { Modal } from './Modal';
 import { Icon } from './Icon';
+import { TipCard } from './Guide';
+import { STEP_TIPS } from '../slotly/tips';
 
 export function ConflictSheet({ bookingId, onClose }: { bookingId: string; onClose: () => void }) {
   const t = useT();
@@ -34,6 +36,7 @@ export function ConflictSheet({ bookingId, onClose }: { bookingId: string; onClo
         <div className="conflict__hero" aria-hidden="true"><ConflictArt label={b.spaceLabel ?? ''} /></div>
         <h2 className="modal__title">{t('conflict.title')}</h2>
         <p className="muted">{lot.name}, место <b>{b.spaceLabel}</b>, бронь <span className="num">{b.ref ?? b.code}</span>, {fmtTime(b.arriveAt)}–{fmtTime(b.endAt)}.</p>
+        <TipCard tip={STEP_TIPS.conflict} />
         {open ? <p>{t('conflict.lead')}</p> : <div className="banner banner--ok"><Icon name="check" size={18} /><span>Конфликт решён.</span></div>}
         {msg && <div className="banner banner--info" role="status"><Icon name="info" size={18} /><span>{msg}</span></div>}
 

@@ -63,6 +63,12 @@ interface State {
   occEvents: Record<string, OccEvent>;
   lang: Lang;
   evOnly: boolean;
+  /** Начинающий водитель: показывать советы в нужный момент. */
+  novice: boolean;
+  /** Крупный текст в панелях и окнах. */
+  bigText: boolean;
+  /** Одноразовые подсказки, которые человек уже закрыл. */
+  seenHints: string[];
 
   tick: (dtMin: number) => void;
   jump: (min: number) => void;
@@ -97,6 +103,10 @@ interface State {
   setOccEvent: (e: OccEvent) => void;
   setLang: (l: Lang) => void;
   setEvOnly: (v: boolean) => void;
+  setNovice: (v: boolean) => void;
+  setBigText: (v: boolean) => void;
+  seeHint: (id: string) => void;
+  resetHints: () => void;
   finishBooking: (id: string) => void;
   pushNotice: (n: Omit<Notice, 'id' | 'at'>) => void;
   dismissNotice: (id: string) => void;
@@ -204,6 +214,9 @@ export const useStore = create<State>()(
       occEvents: {},
       lang: 'ru',
       evOnly: false,
+      novice: false,
+      bigText: false,
+      seenHints: [],
 
       tick: (dt) => set((s) => (s.sim.speed ? advance(s, dt) : {})),
       jump: (min) => set((s) => advance(s, min)),
@@ -294,6 +307,10 @@ export const useStore = create<State>()(
       setOccEvent: (e) => set((s) => ({ occEvents: { ...s.occEvents, [e.spaceId]: e } })),
       setLang: (lang) => set({ lang }),
       setEvOnly: (evOnly) => set({ evOnly }),
+      setNovice: (novice) => set({ novice }),
+      setBigText: (bigText) => set({ bigText }),
+      seeHint: (id) => set((s) => (s.seenHints.includes(id) ? {} : { seenHints: [...s.seenHints, id] })),
+      resetHints: () => set({ seenHints: [], onboarded: false }),
       finishBooking: (id) => set((s) => ({
         bookings: s.bookings.map((b) => {
           if (b.id !== id || b.status !== 'active') return b;
@@ -324,7 +341,7 @@ export const useStore = create<State>()(
         sim: s.sim, bookings: s.bookings, favorites: s.favorites, watches: s.watches, lastAlert: s.lastAlert,
         destination: s.destination, origin: s.origin, durationMin: s.durationMin, priority: s.priority, arriveIn: s.arriveIn, budget: s.budget,
         selectedLotId: s.selectedLotId, tab: s.tab, recent: s.recent, onboarded: s.onboarded,
-        inbox: s.inbox, occEvents: s.occEvents, lang: s.lang, evOnly: s.evOnly,
+        inbox: s.inbox, occEvents: s.occEvents, lang: s.lang, evOnly: s.evOnly, novice: s.novice, bigText: s.bigText, seenHints: s.seenHints,
       }),
     },
   ),

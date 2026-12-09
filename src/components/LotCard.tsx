@@ -12,8 +12,8 @@ const useArriveIn = () => useStore((s) => s.arriveIn);
 /** «Сейчас 2 места · к 18:40 ожидается 4–6» — главная строка прогноза. */
 export function SourceTag({ source }: { source: 'ml' | 'heuristic' }) {
   return source === 'ml'
-    ? <em className="src src--ml" title="Офлайн-модель (дерево решений), горизонт до 15 минут">ML-модель</em>
-    : <em className="src src--heur" title="До приезда больше 15 минут или нет замеров — модель потоков">эвристика</em>;
+    ? <em className="src src--ml" title="Умная модель по истории загрузки: точнее всего на ближайшие 15 минут">точный прогноз</em>
+    : <em className="src src--heur" title="До приезда больше 15 минут — прогноз по обычной загрузке в это время">примерный прогноз</em>;
 }
 
 export function ForecastLine({ freeNow, fc, eta, available = true, source }: { freeNow: number; fc: Forecast; eta: number; available?: boolean; source?: 'ml' | 'heuristic' }) {

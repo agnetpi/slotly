@@ -6,6 +6,7 @@ import { backendLabel, backendMode } from '../slotly/backend';
 import { ROADMAP } from '../slotly/roadmap';
 import { Icon } from './Icon';
 import { Logo } from './Brand';
+import { HelpSection } from './Guide';
 
 const KIND_ICON: Record<InboxKind, string> = {
   confirmed: 'check', ending: 'clock', conflict: 'info', taken: 'car', cancelled: 'x', alternative: 'pin',
@@ -37,6 +38,8 @@ export function Profile() {
         ))}
       </div>
       {lang === 'kk' && <p className="muted small">Қазақ тілінде: навигация, бронь, «Броньдарым», қайшылық және профиль. Қалған экрандар әзірге орыс тілінде.</p>}
+
+      <HelpSection />
 
       <div className="profile__row">
         <h3>{t('profile.notifs')} {unread > 0 && <em className="badge badge--inline">{unread}</em>}</h3>

@@ -6,6 +6,8 @@ import { haversine, fmtDist } from '../engine/geo';
 import { LotCard } from './LotCard';
 import { Icon } from './Icon';
 import { hasEv } from '../slotly/spaces';
+import { Hint } from './Guide';
+import { useT } from '../i18n';
 
 export const DURATIONS = [60, 120, 180, 240];
 
@@ -48,6 +50,7 @@ export function Results({ results }: { results: Result }) {
   const setDestination = useStore((s) => s.setDestination);
   const budget = useStore((s) => s.budget);
   const setBudget = useStore((s) => s.setBudget);
+  const t = useT();
   const evOnly = useStore((s) => s.evOnly);
   const setEvOnly = useStore((s) => s.setEvOnly);
   const refs = useRef(new Map<string, HTMLButtonElement>());
@@ -101,6 +104,11 @@ export function Results({ results }: { results: Result }) {
           ))}
         </div>
       </div>
+      <p className="legend-line small" aria-label="Цвета меток">
+        <span><i className="dot dot--ok" />{t('legend.ok')}</span><span><i className="dot dot--tight" />{t('legend.tight')}</span><span><i className="dot dot--full" />{t('legend.full')}</span>
+        <span className="muted">— к вашему приезду</span>
+      </p>
+      <Hint id="results">Нажмите на парковку — увидите свободные места, цену, маршрут и кнопку брони. Сверху — лучший вариант.</Hint>
       <div className="results__list">
         {evOnly && !results.options.some((o) => hasEv(o.lot)) && <p className="muted small">Рядом нет парковок с зарядкой для электромобилей. Снимите фильтр «Зарядка EV».</p>}
         {results.options.filter((o) => !evOnly || hasEv(o.lot)).map((o) => (
