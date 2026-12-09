@@ -27,10 +27,9 @@ QR-коды в `site/img/` ведут именно на эти адреса: `qr
 2. **Включить Pages:** Settings → Pages → Build and deployment → Source: **GitHub Actions** (если ещё не включено).
    После пуша сценарий «Сайт (GitHub Pages)» соберёт сайт за 2–3 минуты.
 3. **Ключ подписи — обязательно.** Без него каждый APK подписан новым случайным ключом, и обновление не ставится поверх прошлой версии.
-   Секрет `ANDROID_DEBUG_KEYSTORE` (Settings → Secrets and variables → Actions → New repository secret) = base64 файла debug.keystore.
-   Если ключа ещё нет, его можно взять с компьютера, где собирались прошлые версии: на компьютере, где собирались прошлые APK,
-   выполнить `base64 -w0 ~/.android/debug.keystore`, а результат сохранить в Settings → Secrets and variables → Actions →
-   New repository secret, имя `ANDROID_DEBUG_KEYSTORE`. Без этого APK соберётся, но поставится только после удаления Parkly.
+   Постоянный ключ лежит в `android/signing/slotly.keystore.enc` зашифрованным (AES-256). В GitHub нужен только пароль:
+   Settings → Secrets and variables → Actions → New repository secret, имя `SLOTLY_KEY_PASSWORD`, значение — пароль.
+   Пароль храните отдельно и не публикуйте: с ним и этим файлом можно подписать APK от имени SLOTLY.
 4. **Выпустить APK:** в репозитории **Releases → Draft a new release** (создать выпуск) → **Choose a tag** → впишите `v2.0.0`
    → **Create new tag** → заголовок `SLOTLY 2.0.0`, описание можно скопировать из `RELEASE_NOTES.md` → **Publish release**.
    Сценарий «APK (Android)» соберёт APK, прикрепит к выпуску файлы `SLOTLY-2.0.0.apk` и `SLOTLY.apk`, обновит

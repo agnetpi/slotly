@@ -3,8 +3,9 @@
 #   • Новый выпуск: Releases → Draft a new release → тег v2.0.0 → Publish release. Сценарий соберёт APK и прикрепит к выпуску
 #     SLOTLY-<версия>.apk и SLOTLY.apk (постоянная ссылка …/releases/latest/download/SLOTLY.apk для QR-кода),
 #     а public/manifest.json обновляется, чтобы установленные приложения увидели новую версию.
-# ОБЯЗАТЕЛЬНО: секрет ANDROID_DEBUG_KEYSTORE (base64 файла debug.keystore). Каждая сборка идёт на новой машине,
-# и без постоянного ключа каждый APK подписан своим случайным ключом — Android откажется ставить его поверх прошлой версии.
+# ОБЯЗАТЕЛЬНО: секрет SLOTLY_KEY_PASSWORD — пароль к постоянному ключу android/signing/slotly.keystore.enc (зашифрован AES-256).
+# Каждая сборка идёт на новой машине; без постоянного ключа каждый APK подписан своим случайным ключом,
+# и Android откажется ставить его поверх прошлой версии.
 name: APK (Android)
 on:
   release:
@@ -34,17 +35,28 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npx cap sync android
-      - name: Ключ подписи (если задан секрет)
+      - name: Ключ подписи
         env:
+          KEY_PASSWORD: ${{ secrets.SLOTLY_KEY_PASSWORD }}
           KEYSTORE: ${{ secrets.ANDROID_DEBUG_KEYSTORE }}
         run: |
-          if [ -n "$KEYSTORE" ]; then
-            mkdir -p ~/.android
+          mkdir -p ~/.android
+          if [ -n "$KEY_PASSWORD" ]; then
+            # постоянный ключ лежит в репозитории зашифрованным; пароль — короткий секрет SLOTLY_KEY_PASSWORD
+            printf '%s' "$KEY_PASSWORD" | tr -d ' \r\n\t' > /tmp/kp
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in android/signing/slotly.keystore.enc -out ~/.android/debug.keystore -pass file:/tmp/kp \
+              || { echo "::error title=Неверный пароль ключа::Секрет SLOTLY_KEY_PASSWORD не подходит — вставьте пароль заново"; exit 1; }
+            rm -f /tmp/kp
+          elif [ -n "$KEYSTORE" ]; then
             # при копировании с телефона в текст попадают переносы строк и пробелы — убираем всё, кроме символов base64
-            printf '%s' "$KEYSTORE" | tr -cd 'A-Za-z0-9+/=' | base64 -d > ~/.android/debug.keystore
-            keytool -list -keystore ~/.android/debug.keystore -storepass android -alias androiddebugkey | grep -i 'SHA-256\|SHA256' || { echo "::error title=Ключ подписи повреждён::Секрет ANDROID_DEBUG_KEYSTORE не читается — вставьте его заново целиком"; exit 1; }
-            echo "ключ восстановлен"
-          else echo "::warning title=Нет ключа подписи::Секрет ANDROID_DEBUG_KEYSTORE не задан — APK подписан случайным ключом и НЕ установится поверх прошлой версии (см. docs/PUBLISH.md)"; fi
+            printf '%s' "$KEYSTORE" | tr -cd 'A-Za-z0-9+/=' | base64 -d > ~/.android/debug.keystore \
+              || { echo "::error title=Ключ подписи повреждён::Секрет ANDROID_DEBUG_KEYSTORE не читается — используйте SLOTLY_KEY_PASSWORD (docs/PUBLISH.md)"; exit 1; }
+          else
+            echo "::warning title=Нет ключа подписи::Нет секрета SLOTLY_KEY_PASSWORD — APK подписан случайным ключом и НЕ установится поверх прошлой версии (docs/PUBLISH.md)"
+            exit 0
+          fi
+          keytool -list -v -keystore ~/.android/debug.keystore -storepass android -alias androiddebugkey | grep -m1 'SHA256:'
+          echo "ключ подписи восстановлен"
       - name: Сборка APK
         run: |
           chmod +x android/gradlew
