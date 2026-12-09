@@ -24,7 +24,23 @@ android {
         }
     }
     buildFeatures { buildConfig true }
+    // Постоянный ключ подписи SLOTLY: файл из переменной SLOTLY_KEYSTORE (сборка в GitHub расшифровывает его
+    // из android/signing/slotly.keystore.enc). Без переменной — обычный ключ отладки этого компьютера.
+    def slotlyKeystore = System.getenv('SLOTLY_KEYSTORE')
+    signingConfigs {
+        if (slotlyKeystore && file(slotlyKeystore).exists()) {
+            slotly {
+                storeFile file(slotlyKeystore)
+                storePassword 'android'
+                keyAlias 'androiddebugkey'
+                keyPassword 'android'
+            }
+        }
+    }
     buildTypes {
+        debug {
+            if (slotlyKeystore && file(slotlyKeystore).exists()) signingConfig signingConfigs.slotly
+        }
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'

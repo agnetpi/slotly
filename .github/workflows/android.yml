@@ -56,6 +56,8 @@ jobs:
             exit 0
           fi
           keytool -list -v -keystore ~/.android/debug.keystore -storepass android -alias androiddebugkey | grep -m1 'SHA256:'
+          # путь к ключу передаём сборке явно (android/app/build.gradle → signingConfigs.slotly)
+          echo "SLOTLY_KEYSTORE=$HOME/.android/debug.keystore" >> "$GITHUB_ENV"
           echo "ключ подписи восстановлен"
       - name: Сборка APK
         run: |
@@ -64,6 +66,8 @@ jobs:
       - name: Файлы APK
         id: apk
         run: |
+          # проверка: чем подписан APK (должен совпадать с ключом выше)
+          keytool -printcert -jarfile android/app/build/outputs/apk/debug/app-debug.apk | grep -m1 'SHA256:' || true
           NAME=$(node -p "require('./release.config.json').versionName")
           mkdir -p release
           cp android/app/build/outputs/apk/debug/app-debug.apk "release/SLOTLY-$NAME.apk"
