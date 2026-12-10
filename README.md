@@ -494,3 +494,7 @@ tests/engine.test.ts    тесты согласованности
 Код — [MIT](LICENSE). Данные о парковках и карта — © участники OpenStreetMap, [ODbL](https://www.openstreetmap.org/copyright);
 подложка — [OpenFreeMap](https://openfreemap.org). Модель COCO-SSD — Apache 2.0 (TensorFlow.js Models).
 Пример фото парковки — CC0 ([WordPress Photo Directory](https://wordpress.org/photos/)). Шрифты Unbounded и Onest — SIL OFL.
+
+## Автор
+
+SLOTLY — проект [agnetpi](https://github.com/agnetpi), 2026. История разработки — в [коммитах](https://github.com/agnetpi/slotly/commits/main) и [релизах](https://github.com/agnetpi/slotly/releases). При использовании кода сохраняйте указание автора и файл [LICENSE](LICENSE).
