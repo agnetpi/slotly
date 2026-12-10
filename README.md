@@ -18,6 +18,8 @@ Smart Booking (схема мест → место → время → цена �
 русский и казахский языки, фильтр зарядных станций. Всё, что требует оборудования или договоров (датчики, камеры,
 операторы, реальная оплата), работает в честно подписанном демо-режиме.
 
+> **Для жюри ZERTTE CHAMPIONSHIP 2026** (хакатон «Искусственный интеллект»): проект по критериям — [docs/JURY.md](docs/JURY.md) · аннотация — [docs/ANNOTATION.md](docs/ANNOTATION.md) · этика ИИ и безопасность — [docs/AI_ETHICS.md](docs/AI_ETHICS.md). При разработке открыто использовался ИИ-ассистент Claude — подробности в разделе об этике.
+
 **Опубликовать на GitHub** (сайт, веб-версия, APK, QR-коды) — [docs/PUBLISH.md](docs/PUBLISH.md).
 
 **Попробовать:** [сайт](https://agnetpi.github.io/slotly/) · [веб-версия](https://agnetpi.github.io/slotly/app/) · [APK для Android](https://github.com/agnetpi/slotly/releases/latest) — кнопка «Попробовать за 1 нажатие» на главном экране.
